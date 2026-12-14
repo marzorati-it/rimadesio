@@ -326,6 +326,7 @@ html.noscroll{overflow:hidden}
   body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   .subnav{margin-top:14px;position:sticky;top:0;z-index:4}
 }
+.card.aurtie{border-left:4px solid var(--gold)}
 </style>
 
 <div class="wrap">
@@ -810,7 +811,7 @@ const SNAP_U14G_A=[
 // U14 Gold girone B: classifica salvata il 28/10/2026 (squadra, G, V, P, PF, PS)
 const TAB_U14G_B=[["BRESCIA ACADEMY",4,4,0,433,254],["Fanaiman Basket Seregno",4,3,1,354,307],["FUTURE BASKET LODIGIANO",4,3,1,317,285],["CENTRO BASKET PESCATE",4,0,4,255,351],["ALMENNO BASKET",4,2,2,309,327],["S. PIO X MANTOVA",4,1,3,279,343],["URANIA MILANO",4,4,0,313,258],["UNICA BLU OROBICA BERGAMO",4,2,2,327,296],["A.T. ACADEMY CREMONA",4,0,4,264,375],["TIGERS MILANO",4,2,2,267,225],["SOCIAL O.S.A. MILANO",4,0,4,204,337],["BASKET PEDRENGO",4,3,1,261,225]];
 const API='https://backend.fip.it/api/v1/';
-const qs=(champ,code,com)=>`group=campionati-regionali&regione_codice=LO&comitato_codice=${com||champ.com}&sesso=M&codice_campionato=${champ.fip}&codice_fase=1&codice_girone=${code}`;
+const qs=(champ,code,com,fase='1')=>`group=campionati-regionali&regione_codice=LO&comitato_codice=${com||champ.com}&sesso=M&codice_campionato=${champ.fip}&codice_fase=${fase}&codice_girone=${code}`;
 const CHAMPS={
   U13G:{id:'U13G',label:'U13 Gold',long:'Under 13 Gold',excel:'U13-G',fip:'U13G/M',com:'RLO',my:'B',
     gironi:[{k:'A',code:'85666',snap:SNAP_A},{k:'B',code:'85667',snap:SNAP_B},{k:'C',code:'85668',snap:SNAP_C}]},
@@ -867,7 +868,42 @@ const fromApi=(json,gir,ch)=>json.flatMap(r=>(r.partite||[]).map(x=>mk(x,r.giorn
 
 const DATA={},SRC={};
 CH_LIST.forEach(C=>{DATA[C.id]={};C.gironi.forEach(G=>{DATA[C.id][G.k]=G.snap?fromSnap(G.snap,G.k,C.id):[];SRC[C.id+G.k]=false})});
-const myMatches=()=>CH_LIST.flatMap(C=>DATA[C.id][C.my].filter(m=>isMe(m.home)||isMe(m.away))).sort((a,b)=>a.dt-b.dt);
+// ---- Fasi successive alla prima (seconda fase, playoff veri), trovate da sole nell'indice FIP ----
+// L'indice (info-nazionali?comitato_codice=...) elenca per ogni campionato tutte le fasi e i loro gironi.
+// Una fase a gironi si tiene se c'è Aurora; una fase di playoff (ogni sfida è un "girone") si tiene intera.
+const PH={};CH_LIST.forEach(C=>PH[C.id]=[]);
+const PLAYOFF_RE=/play.?off|play.?in|trentadue|sedices|ottav|quart|semifin|final/i;
+const SKIP_RE=/promo/i;
+async function fetchJ(u,ms=8000){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms);try{const r=await fetch(u,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function discover(match=isMe,champs=CH_LIST){
+  const coms=C=>[...new Set(['RLO',C.com,...C.gironi.filter(G=>G.k===C.my).map(G=>G.com)].filter(Boolean))];
+  const idx={};
+  await Promise.all([...new Set(champs.flatMap(coms))].map(async c=>{try{idx[c]=await fetchJ(API+'info-nazionali?sesso=M&comitato_codice='+c)}catch(e){}}));
+  for(const C of champs){
+    const known=new Set(C.gironi.map(G=>String(G.code))),found=[];
+    for(const com of coms(C)){
+      const camp=(idx[com]&&idx[com].campionati||[]).find(x=>x.codice_campionato===C.fip);if(!camp)continue;
+      for(const f of camp.fasi||[]){
+        const desc=clean(f.descrizione_fase);if(SKIP_RE.test(desc))continue;
+        const gs=(f.gironi||[]).filter(g=>!known.has(String(g.codice_girone)));if(!gs.length)continue;
+        found.push({fase:String(f.codice_fase),desc,com,playoff:PLAYOFF_RE.test(desc),gironi:gs.map(g=>({code:String(g.codice_girone),name:clean(g.descrizione_girone)}))});
+      }
+    }
+    await Promise.all(found.flatMap(ph=>ph.gironi.map(async g=>{
+      g.key=`${ph.fase}·${g.name}`;
+      try{g.ms=fromApi(await fetchJ(API+'calendario.json?'+qs(C,g.code,ph.com,ph.fase)),g.key,C.id);g.ms.forEach(m=>m.ph=ph.playoff?`${ph.desc} · ${g.name}`:g.name)}catch(e){g.ms=null}
+    })));
+    found.forEach(ph=>{ph.gironi=ph.gironi.filter(g=>g.ms&&g.ms.length);ph.my=(ph.gironi.find(g=>g.ms.some(m=>match(m.home)||match(m.away)))||{}).key||null});
+    PH[C.id]=found.filter(ph=>ph.gironi.length&&(ph.playoff||ph.my)).sort((a,b)=>(+a.fase||0)-(+b.fase||0));
+    PH[C.id].forEach(ph=>ph.gironi.forEach(g=>{DATA[C.id][g.key]=g.ms}));
+  }
+}
+// Fase a gironi in cui Aurora gioca adesso (l'ultima scoperta); null = prima fase
+const curPhase=ch=>[...PH[ch]].reverse().find(ph=>!ph.playoff&&ph.my)||null;
+// Il campionato visto su una fase: stessi campi di CHAMPS, con i gironi di quella fase
+const phaseChamp=(C,ph)=>ph?{...C,my:ph.my,phase:ph,gironi:ph.gironi.map(g=>({k:g.key,code:g.code,com:ph.com,fase:ph.fase,label:g.name}))}:C;
+const gLabel=G=>G.label||('Girone '+G.k);
+const myMatches=()=>{const seen=new Set();return CH_LIST.flatMap(C=>[DATA[C.id][C.my]||[],...PH[C.id].flatMap(ph=>ph.gironi.map(g=>g.ms))].flat()).filter(m=>(isMe(m.home)||isMe(m.away))&&!seen.has(m.ch+m.n)&&seen.add(m.ch+m.n)).sort((a,b)=>a.dt-b.dt)};
 const UI={sec:'aurora',sv:'cls',champ:'U13G',gir:'B',view:'cls',team:'',only:'all'};
 // Sezioni e viste negli indirizzi (#u13/classifica ...)
 const SEC_SLUG={U13G:'u13',U14G:'u14g',U14R:'u14r'},SV_SLUG={cls:'classifica',cal:'partite',tab:'tabellone'};
@@ -887,8 +923,11 @@ async function loadLive(){
       DATA[C.id][G.k]=d;SRC[C.id+G.k]=new Date();
     }catch(e){}
   }));
-  await Promise.all(jobs);TRIED=true;LOADING=false;btn.disabled=false;
+  await Promise.all(jobs);TRIED=true;
   renderAll();
+  try{await discover()}catch(e){}
+  LOADING=false;btn.disabled=false;
+  renderAll();if(typeof applyNav==='function'&&UI.sec!=='aurora')applyNav();
 }
 function setSrc(html,live){document.getElementById('srctext').innerHTML=html;document.getElementById('srcdot').className='dot'+(live?' live':'')}
 
@@ -896,7 +935,7 @@ const fmtDay=d=>`${GIORNI[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]}`;
 const fmtFull=d=>`${['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'][d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]}`;
 const fmtStamp=d=>`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 const mapUrl=m=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${m.campo} ${m.ind} ${m.citta} ${m.prov}`);
-const fipUrl=(C,k)=>{const G=C.gironi.find(G=>G.k===k);return 'https://fip.it/risultati/?'+qs(C,G.code,G.com)};
+const fipUrl=(C,k)=>{const G=C.gironi.find(G=>G.k===k);return 'https://fip.it/risultati/?'+qs(C,G.code,G.com,G.fase)};
 const quoz=s=>s.pss>0?s.ps/s.pss:(s.ps>0?Infinity:0);
 const fq=s=>s.g?(s.pss>0?quoz(s).toFixed(3).replace('.',','):'—'):'—';
 const tag=ch=>`<span class="tag ${ch}">${CHAMPS[ch].label}</span>`;
@@ -1011,15 +1050,16 @@ function rowHTML(m,opts={}){
       <div class="${hw?'w':aw?'l':''}">${nm(m.home)}<span class="p">${m.played?m.pc:''}</span></div>
       <div class="${aw?'w':hw?'l':''}">${nm(m.away)}<span class="p">${m.played?m.po:''}</span></div>
     </div>${badge}
-    <div class="meta">${opts.tag?tag(m.ch)+' ':''}${m.g}ª ${m.ar==='A'?'andata':'ritorno'} · gara ${esc(m.n)} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">${esc(m.campo)}, ${esc(m.citta)}</a>${near?' '+clashHTML(m,near):''}</div>
+    <div class="meta">${opts.tag?tag(m.ch)+' ':''}${m.ph?esc(m.ph)+' · ':''}${m.g}ª ${m.ar==='A'?'andata':'ritorno'} · gara ${esc(m.n)} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">${esc(m.campo)}, ${esc(m.citta)}</a>${near?' '+clashHTML(m,near):''}</div>
     ${infoHTML(m)}
   </div>`;
 }
 
 function renderHeader(gen){
-  document.getElementById('stats').innerHTML=CH_LIST.map(C=>{
+  document.getElementById('stats').innerHTML=CH_LIST.map(C0=>{
+    const C=phaseChamp(C0,curPhase(C0.id)),G=C.gironi.find(G=>G.k===C.my),gl=gLabel(G);
     const me=standings(C.id,C.my).find(s=>isMe(s.team));if(!me)return '';
-    return `<div class="sgroup"><div class="sgl"><span class="xs">${C.long} · girone ${C.my}</span><span class="sm">${C.label} · ${C.my}</span></div><div class="srow">
+    return `<div class="sgroup"><div class="sgl"><span class="xs">${C.long} · ${esc(gl.charAt(0).toLowerCase()+gl.slice(1))}</span><span class="sm">${C.label} · ${esc(gl.replace(/^Girone /,''))}</span></div><div class="srow">
       <div class="stat"><b>${me.rk}°</b><small>Girone</small><span class="mini">${me.v}V ${me.p}P · ${me.pt} pt</span></div>
       <div class="stat"><b>${me.v}–${me.p}</b><small>V–P</small></div>
       <div class="stat"><b>${me.pt}</b><small>Punti</small></div></div></div>`}).join('');
@@ -1071,15 +1111,18 @@ function standingsTable(list,opts={}){
 }
 
 function renderGironi(){
-  const C=CHAMPS[UI.champ];
+  const C0=CHAMPS[UI.champ],phs=PH[C0.id].filter(ph=>!ph.playoff);
+  UI.ph=UI.ph||{};if(!(UI.champ in UI.ph)||!(UI.ph[UI.champ]==='1'||phs.some(ph=>ph.fase===UI.ph[UI.champ])))UI.ph[UI.champ]=(curPhase(C0.id)||{fase:'1'}).fase;
+  const ph=phs.find(ph=>ph.fase===UI.ph[UI.champ])||null,C=phaseChamp(C0,ph);
+  const phSel=phs.length?`<select id="f-ph" aria-label="Fase"><option value="1"${ph?'':' selected'}>Prima fase</option>${phs.map(p=>`<option value="${p.fase}"${p===ph?' selected':''}>${esc(p.desc)}</option>`).join('')}</select>`:'';
   if(!C.gironi.some(G=>G.k===UI.gir))UI.gir=C.my;
   const k=UI.gir,ms=DATA[C.id][k];
-  let html=`<div class="controls">
-    ${C.gironi.length>1?`<select id="f-gir" aria-label="Girone">${C.gironi.map(G=>`<option value="${G.k}"${G.k===k?' selected':''}>Girone ${G.k}${G.k===C.my?' · Aurora':''}</option>`).join('')}${C.id==='U13G'&&UI.view==='cls'?`<option value="GEN">Classifica generale (3 gironi)</option>`:''}</select>`:C.gironi.length>1?`<div class="seg" role="group" aria-label="Girone">${C.gironi.map(G=>`<button type="button" data-gir="${G.k}" aria-pressed="${G.k===k}">Girone ${G.k}</button>`).join('')}</div>`:`<span class="glabel">Girone ${k}</span>`}
+  let html=`<div class="controls">${phSel}
+    ${C.gironi.length>1?`<select id="f-gir" aria-label="Girone">${C.gironi.map(G=>`<option value="${esc(G.k)}"${G.k===k?' selected':''}>${esc(gLabel(G))}${G.k===C.my?' · Aurora':''}</option>`).join('')}${C.id==='U13G'&&UI.view==='cls'&&!ph?`<option value="GEN">Classifica generale (3 gironi)</option>`:''}</select>`:C.gironi.length>1?`<div class="seg" role="group" aria-label="Girone">${C.gironi.map(G=>`<button type="button" data-gir="${G.k}" aria-pressed="${G.k===k}">Girone ${G.k}</button>`).join('')}</div>`:`<span class="glabel">Girone ${k}</span>`}
   </div>`;
   if(UI.view==='cls'){
-    html+=standingsTable(standings(C.id,k),C.id==='U14R'?{cut:U14_CUT}:C.id==='U14G'?{cuts:[U14G_DIRECT,U14G_PLAYIN_TO]}:{});
-    html+=`<p class="note">2 punti a vittoria. A pari punti (art. 62 regolamento gare FIP): tra due squadre contano gli scontri diretti (vittorie, poi quoziente canestri), poi il quoziente su tutto il girone; tra tre o più si fa la classifica dei soli scontri diretti tra loro.${C.id==='U14R'?' La linea tratteggiata separa le prime 3, che vanno nella seconda fase Silver.':''} Tocca il nome di una squadra per vedere tutte le sue partite. <a href="${fipUrl(C,k)}" target="_blank" rel="noopener">Girone ${k} su fip.it</a></p>`;
+    html+=standingsTable(standings(C.id,k),ph?(C.id==='U14R'&&/silver/i.test(ph.desc+' '+gLabel(C.gironi.find(G=>G.k===k)))?{cuts:[5]}:{}):C.id==='U14R'?{cut:U14_CUT}:C.id==='U14G'?{cuts:[U14G_DIRECT,U14G_PLAYIN_TO]}:{});
+    html+=`<p class="note">2 punti a vittoria. A pari punti (art. 62 regolamento gare FIP): tra due squadre contano gli scontri diretti (vittorie, poi quoziente canestri), poi il quoziente su tutto il girone; tra tre o più si fa la classifica dei soli scontri diretti tra loro.${C.id==='U14R'&&!ph?' La linea tratteggiata separa le prime 3, che vanno nella seconda fase Silver.':''}${C.id==='U14R'&&ph?' La linea tratteggiata separa le prime 5, che vanno al playoff Silver.':''} Tocca il nome di una squadra per vedere tutte le sue partite. <a href="${fipUrl(C,k)}" target="_blank" rel="noopener">${esc(gLabel(C.gironi.find(G=>G.k===k)))} su fip.it</a></p>`;
   }else{
     const teams=[...new Set(ms.flatMap(m=>[m.home,m.away]))].sort((a,b)=>pretty(a).localeCompare(pretty(b)));
     if(UI.team&&!teams.includes(UI.team))UI.team='';
@@ -1104,6 +1147,7 @@ function renderGironi(){
   el.querySelectorAll('[data-gir]').forEach(b=>b.addEventListener('click',()=>{UI.gir=b.dataset.gir;UI.team='';renderGironi()}));
   el.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{UI.view=b.dataset.view;renderGironi()}));
   el.querySelector('#f-team')?.addEventListener('change',e=>{UI.team=e.target.value;renderGironi()});
+  el.querySelector('#f-ph')?.addEventListener('change',e=>{UI.ph[UI.champ]=e.target.value;const p=PH[UI.champ].find(x=>x.fase===e.target.value);UI.gir=p?p.my:CHAMPS[UI.champ].my;UI.team='';renderGironi()});
   el.querySelector('#f-gir')?.addEventListener('change',e=>{if(e.target.value==='GEN'){UI.gen=true;applyNav();return}UI.gir=e.target.value;UI.team='';renderGironi()});
   el.querySelectorAll('[data-only]').forEach(b=>b.addEventListener('click',()=>{UI.only=b.dataset.only;renderGironi()}));
 }
@@ -1262,6 +1306,7 @@ function goalHTML(C,list,me){
   const gap=(a,b)=>{const d=a.pt-b.pt;return `<span class="${d>=0?'up':'dn'}">${d>0?'+':'−'}${Math.abs(d)} ${Math.abs(d)===1?'punto':'punti'}</span>`};
   let pos,lab;
   if(C.id==='U13G'){pos=Math.floor(GOLD_SPOTS/CHAMPS.U13G.gironi.length);lab='Gold sicuro'}
+  else if(C.id==='U14R'&&C.phase){pos=5;lab='playoff sicuro'}
   else if(C.id==='U14G'){if(me.rk>U14G_PLAYIN_TO){pos=U14G_PLAYIN_TO;lab='play-in'}else{pos=U14G_DIRECT;lab='Gold diretto'}}
   else return '';
   if(phaseDone(C.id,C.my)||!list[pos])return '';
@@ -1290,10 +1335,17 @@ function detailsHTML(C,list,me){
   }
   return items.length?`<details class="scd"><summary>Dettagli</summary><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'';
 }
-function situCard(C,gen,extra=''){
+function situCard(C0,gen,extra=''){
+  const ph=curPhase(C0.id),C=phaseChamp(C0,ph),G=C.gironi.find(G=>G.k===C.my);
   const list=standings(C.id,C.my),me=list.find(s=>isMe(s.team));if(!me)return '';
   let zone,line,note='';
-  if(C.id==='U13G'){
+  if(ph){
+    // Seconda fase a gironi: per la U14 Regionale Silver le prime 5 vanno al playoff, la 6ª solo se tra le 5 migliori seste
+    const silver=C.id==='U14R'&&/silver/i.test(ph.desc+' '+G.label);
+    if(silver){zone=me.rk<=5?['gold','Verso il playoff']:me.rk===6?['silver','Migliori seste']:['silver','Fuori dal playoff'];
+      line=`${esc(ph.desc)}, ${esc(G.label)} (${list.length} squadre). Al playoff Silver vanno le prime 5; la 6ª solo se è tra le 5 migliori seste dei gironi Silver.`}
+    else{zone=['gold',esc(ph.desc)];line=`${esc(ph.desc)}, ${esc(G.label)} (${list.length} squadre).`}
+  }else if(C.id==='U13G'){
     const m=gen.find(s=>isMe(s.team)),gold=m.ov<=GOLD_SPOTS,opp=gold?bracketOpp(gen,m.ov):null,cut=gen[GOLD_SPOTS-1];
     zone=gold?['gold','Tabellone Gold']:['silver','Tabellone Silver'];
     line=`${m.ov}ª su ${gen.length} nella classifica generale. `+(gold&&opp?`Se finisse oggi: ottavo contro <b>${esc(pretty(opp.team))}</b> (${opp.rk}° girone ${opp.gir}).`:u13GoldHint(m));
@@ -1309,7 +1361,7 @@ function situCard(C,gen,extra=''){
     line=`Le prime ${U14_CUT} vanno nella seconda fase Silver. `+(inTop?`Margine sulla ${U14_CUT+1}ª (${esc(pretty(out.team))}): ${me.pt-out.pt} punti.`:`La ${U14_CUT}ª è ${esc(pretty(cut.team))} con ${cut.pt} punti.`);
     }
   }
-  return `<div class="card sc"><div class="sc-l"><div class="sch"><span class="kicker">${tag(C.id)} Girone ${C.my}</span><span class="zone ${zone[0]}">${zone[1]}</span></div>
+  return `<div class="card sc"><div class="sc-l"><div class="sch"><span class="kicker">${tag(C.id)} ${esc(gLabel(G))}</span><span class="zone ${zone[0]}">${zone[1]}</span></div>
     <div class="scs"><b>${me.rk}°</b> su ${list.length} · ${me.v} ${me.v===1?'vinta':'vinte'}, ${me.p} ${me.p===1?'persa':'perse'} · ${me.pt} punti</div>${goalHTML(C,list,me)}<a class="sc-go" href="#${SEC_SLUG[C.id]}/classifica">Classifica e partite ›</a></div>
     <div class="sc-r"><div class="venue">${line}</div>${extra}${detailsHTML(C,list,me)}</div></div>`;
 }
@@ -1367,7 +1419,21 @@ function bracketHTML(gen,first,count,title){
     </div>`;
 }
 function bindGen(){document.getElementById('f-gen')?.addEventListener('change',e=>{if(e.target.value==='GEN')return;UI.gen=false;UI.gir=e.target.value;renderGironi();applyNav()})}
+// Playoff veri: ogni sfida pubblicata da FIP (un "girone" con 1 o 2 partite), con il totale se si gioca su due gare
+function playoffHTML(ch){
+  const phs=PH[ch].filter(p=>p.playoff);if(!phs.length)return '';
+  const tie=g=>{const ms=[...g.ms].sort((a,b)=>a.dt-b.dt),t=[...new Set(ms.flatMap(m=>[m.home,m.away]))];
+    const tot=t.map(x=>ms.filter(m=>m.played).reduce((a,m)=>a+(m.home===x?m.pc:m.away===x?m.po:0),0));
+    const done=ms.length>1&&ms.every(m=>m.played)&&t.length===2;
+    return `<div class="card${t.some(isMe)?' aurtie':''}"><div class="kicker">${esc(g.name)}</div>${done?`<div class="venue">Totale: ${TL(t[0],ch)} ${tot[0]} – ${tot[1]} ${TL(t[1],ch)}</div>`:''}<div class="list">${ms.map(m=>rowHTML(m)).join('')}</div></div>`};
+  return phs.map(p=>`<h2>${esc(p.desc)} · sfide pubblicate da FIP</h2><div class="nextgrid">${p.gironi.map(tie).join('')}</div>`).join('')+
+    `<p class="note">Sotto, la proiezione del tabellone sulla classifica: vale per i turni che FIP non ha ancora pubblicato.</p>`;
+}
 function renderFin(gen){
+  renderFinInner(gen);
+  const x=playoffHTML(UI.champ);if(x)document.getElementById('p-fin').insertAdjacentHTML('afterbegin',x);
+}
+function renderFinInner(gen){
   const el=document.getElementById('p-fin');
   if(UI.champ==='U14R'){renderFinU14(el);return}
   if(UI.champ==='U14G'){renderFinU14G(el);return}
@@ -1444,11 +1510,15 @@ async function saveCsv(){
 
 // ---- Scheda squadra: posizione, risultati, partite da giocare, confronti con Aurora ----
 let SHEET=null; // {ch,team,pushed,opener}
-const girOf=(ch,t)=>(CHAMPS[ch].gironi.find(G=>(DATA[ch][G.k]||[]).some(m=>m.home===t||m.away===t))||CHAMPS[ch].gironi.find(G=>standings(ch,G.k).some(s=>s.team===t))||{}).k;
+// Gironi (di tutte le fasi a gironi) in cui gioca la squadra; l'ultimo è quello attuale
+const has=(ch,k,t)=>(DATA[ch][k]||[]).some(m=>m.home===t||m.away===t)||standings(ch,k).some(s=>s.team===t);
+const girsOf=(ch,t)=>[...CHAMPS[ch].gironi.map(G=>({k:G.k,label:'Girone '+G.k})),...PH[ch].filter(p=>!p.playoff).flatMap(p=>p.gironi.map(g=>({k:g.key,label:g.name})))].filter(x=>has(ch,x.k,t));
+const girOf=(ch,t)=>(girsOf(ch,t).slice(-1)[0]||{}).k;
 function sheetHTML(ch,t){
-  const C=CHAMPS[ch],k=girOf(ch,t);if(!k)return null;
+  const C=CHAMPS[ch],gs=girsOf(ch,t),cur=gs.slice(-1)[0];if(!cur)return null;const k=cur.k;
   const list=standings(ch,k),s=list.find(x=>x.team===t);
-  const ms=(DATA[ch][k]||[]).filter(m=>m.home===t||m.away===t).sort((a,b)=>a.dt-b.dt);
+  const keys=[...gs.map(x=>x.k),...PH[ch].filter(p=>p.playoff).flatMap(p=>p.gironi.map(g=>g.key))];
+  const ms=keys.flatMap(x=>DATA[ch][x]||[]).filter(m=>m.home===t||m.away===t).sort((a,b)=>a.dt-b.dt);
   const past=ms.filter(m=>m.played).reverse(),next=ms.filter(m=>!m.played);
   const rec=home=>{const g=past.filter(m=>(m.home===t)===home);const v=g.filter(m=>home?m.pc>m.po:m.po>m.pc).length;return `${v}–${g.length-v}`};
   let b='';
@@ -1458,13 +1528,13 @@ function sheetHTML(ch,t){
       <div class="sheet-sub">${gen?`${gen.ov}ª nella classifica generale · `:''}Punti ${s.ps}–${s.pss} · quoziente ${fq(s)} · serie ${strk(s)}${past.length?` · in casa ${rec(true)}, fuori ${rec(false)}`:''}</div>`;
   }
   const row=m=>rowHTML(m,{forTeam:t});
-  if(k===C.my&&!isMe(t)){
+  if(!isMe(t)){
     const vs=ms.filter(m=>isMe(m.home)||isMe(m.away));
     if(vs.length)b+=`<h2>Contro Aurora</h2><div class="list">${vs.map(row).join('')}</div>`;
   }
   b+=`<h2>Risultati${past.length?` (${past.length})`:''}</h2><div class="list">${past.map(row).join('')||'<div class="empty">Nessuna partita giocata.</div>'}</div>`;
   b+=`<h2>Da giocare${next.length?` (${next.length})`:''}</h2><div class="list">${next.map(row).join('')||`<div class="empty">${ms.length?'Nessuna partita da giocare in questa fase.':'Il calendario di questo girone non è tra i dati salvati: serve la connessione a FIP.'}</div>`}</div>`;
-  return {head:`<div><div class="kicker">${tag(ch)} Girone ${k}</div><h3 id="sheet-t">${esc(pretty(t))}</h3></div>`,body:b};
+  return {head:`<div><div class="kicker">${tag(ch)} ${esc(cur.label)}</div><h3 id="sheet-t">${esc(pretty(t))}</h3></div>`,body:b};
 }
 function sheetEl(){
   let el=document.getElementById('sheet');if(el)return el;
