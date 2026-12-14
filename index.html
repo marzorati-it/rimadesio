@@ -274,6 +274,27 @@ td.uf{color:var(--uf)}
 .ufd{color:var(--uf);font-size:10px;vertical-align:super;margin-left:2px}
 .uflegend{font-size:12px;color:var(--muted);margin:6px 2px 0}
 .uflegend .ufd{vertical-align:1px;margin:0 3px 0 0}
+/* Nome squadra cliccabile e scheda squadra */
+.tl{cursor:pointer}
+.tl:hover{text-decoration:underline;text-underline-offset:3px}
+.tl:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
+html.noscroll{overflow:hidden}
+.sheet{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:flex-end}
+.sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(8,12,28,.55)}
+.sheet-p{position:relative;background:var(--bg);width:100%;max-width:680px;max-height:92vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+@media (min-width:700px){.sheet{align-items:center}.sheet-p{border-radius:16px;max-height:86vh}}
+.sheet-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.sheet-h h3{margin:4px 0 0;font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+.sheet-x{border:0;background:var(--soft);color:var(--fg);width:38px;height:38px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;flex:none}
+.sheet-x:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sheet-b{overflow:auto;padding:6px 18px 28px;overscroll-behavior:contain}
+.sheet-b h2{margin:20px 0 8px}
+.sheet-b .scs{margin-top:12px}
+.sheet-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.dbl.soft{color:var(--muted)}
+.meta .dbl{display:block;margin-top:2px}
+.teams .n.ft{font-weight:700}
 </style>
 
 <div class="wrap">
@@ -309,15 +330,15 @@ td.uf{color:var(--uf)}
   <main>
     <section class="panel" role="tabpanel" aria-labelledby="t-aurora" id="p-aurora" data-static><h2>I tre campionati</h2><div class="nextgrid g3"><div class="card sc"><div class="sch"><span class="kicker"><span class="tag U13G">U13 Gold</span> Girone B</span><span class="zone gold">Tabellone Gold</span></div>
     <div class="scs"><b>5°</b> su 10 · 1 vinta, 1 persa · 2 punti</div>
-    <div class="venue">14ª su 30 nella classifica generale. Se finisse oggi: ottavo contro <b>Pallacanestro Cantu&#39;</b> (1° girone B).</div><div class="nextm"><span class="nk">Prossima</span> <b>sab 21 nov, 14:00</b> · in casa contro Pall. Monza Forti e Liberi · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">Maps</a></div></div><div class="card sc"><div class="sch"><span class="kicker"><span class="tag U14G">U14 Gold</span> Girone A</span><span class="zone silver">Play-in</span></div>
+    <div class="venue">14ª su 30 nella classifica generale. Se finisse oggi: ottavo contro <b>Pallacanestro Cantu&#39;</b> (1° girone B).</div><div class="nextm"><span class="nk">Prossima</span> <b>sab 19 dic, 17:00</b> · a Cantu&#39; contro <span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span> · <a href="https://www.google.com/maps/search/?api=1&query=Centro%20Sport.%20'Toto%20Caimi'%20Via%20Francesco%20Baracca%2056%20CANTU'%20CO" target="_blank" rel="noopener">Maps</a></div></div><div class="card sc"><div class="sch"><span class="kicker"><span class="tag U14G">U14 Gold</span> Girone A</span><span class="zone silver">Play-in</span></div>
     <div class="scs"><b>9°</b> su 12 · 1 vinta, 3 perse · 2 punti</div>
-    <div class="venue">Se finisse oggi: play-in in trasferta contro <b>Almenno Basket</b>; chi vince entra nel tabellone come testa di serie 16. La 6ª, ultimo posto diretto nel tabellone, è HUB del Sempione con 4 punti.</div><div class="nextm"><span class="nk">Prossima</span> <b>dom 22 nov, 10:30</b> · a Malnate contro Varese Basket School · <a href="https://www.google.com/maps/search/?api=1&query=Polivalente%20Via%20Gasparotto%2010%20MALNATE%20VA" target="_blank" rel="noopener">Maps</a></div></div><div class="card sc"><div class="sch"><span class="kicker"><span class="tag U14R">U14 Reg.</span> Girone K</span><span class="zone gold">Verso il Silver</span></div>
+    <div class="venue">Se finisse oggi: play-in in trasferta contro <b>Almenno Basket</b>; chi vince entra nel tabellone come testa di serie 16. La 6ª, ultimo posto diretto nel tabellone, è HUB del Sempione con 4 punti.</div><div class="nextm"><span class="nk">Prossima</span> <b>dom 20 dic, 11:30</b> · in casa contro <span class="tl" role="button" tabindex="0" data-tm="ROBUR ET FIDES VARESE" data-ch="U14G">Robur et Fides Varese</span> · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">Maps</a></div></div><div class="card sc"><div class="sch"><span class="kicker"><span class="tag U14R">U14 Reg.</span> Girone K</span><span class="zone gold">Verso il Silver</span></div>
     <div class="scs"><b>2°</b> su 6 · 1 vinta, 1 persa · 2 punti</div>
-    <div class="venue">Le prime 3 vanno nella seconda fase Silver. Margine sulla 4ª (Lesmo 2004): 0 punti.</div><div class="nextm"><span class="nk">Prossima</span> <b>dom 22 nov, 15:00</b> · a Lissone contro Pall. Lissone · <a href="https://www.google.com/maps/search/?api=1&query=Palazzetto%20Via%20Caravaggio%20snc%20LISSONE%20MB" target="_blank" rel="noopener">Maps</a></div></div></div><h2>Ultimi risultati</h2><div class="list"><div class="row">
+    <div class="venue">Le prime 3 vanno nella seconda fase Silver. Margine sulla 4ª (Lesmo 2004): 0 punti.</div></div></div><h2>Ultimi risultati</h2><div class="list"><div class="row">
     <div class="d">dom 25 ott<small>Finale</small></div>
     <div class="teams">
-      <div class="l"><span class="n me">Rimadesio Aurora</span><span class="p">57</span></div>
-      <div class="w"><span class="n">HUB del Sempione</span><span class="p">63</span></div>
+      <div class="l"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p">57</span></div>
+      <div class="w"><span class="n"><span class="tl" role="button" tabindex="0" data-tm="HUB DEL SEMPIONE" data-ch="U14G">HUB del Sempione</span></span><span class="p">63</span></div>
     </div><span class="badge P">P</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 4ª andata · gara 006371 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary>Info gara</summary>
@@ -326,8 +347,8 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 18 ott<small>Finale</small></div>
     <div class="teams">
-      <div class="w"><span class="n">A.B.A. Legnano</span><span class="p">73</span></div>
-      <div class="l"><span class="n me">Rimadesio Aurora</span><span class="p">61</span></div>
+      <div class="w"><span class="n"><span class="tl" role="button" tabindex="0" data-tm="A.B.A. LEGNANO" data-ch="U14G">A.B.A. Legnano</span></span><span class="p">73</span></div>
+      <div class="l"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p">61</span></div>
     </div><span class="badge P">P</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 3ª andata · gara 006365 · <a href="https://www.google.com/maps/search/?api=1&query=KNIGHTS%20PALACE%20Via%20Parma%2077%20LEGNANO%20MI" target="_blank" rel="noopener">KNIGHTS PALACE, LEGNANO</a></div>
     <details class="minfo"><summary>Info gara</summary>
@@ -336,8 +357,8 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 18 ott<small>Finale</small></div>
     <div class="teams">
-      <div class="l"><span class="n me">Rimadesio Aurora</span><span class="p">77</span></div>
-      <div class="w"><span class="n">Pallacanestro Cantu&#39;</span><span class="p">79</span></div>
+      <div class="l"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p">77</span></div>
+      <div class="w"><span class="n"><span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span></span><span class="p">79</span></div>
     </div><span class="badge P">P</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 2ª andata · gara 009623 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary>Info gara</summary>
@@ -346,8 +367,8 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 17 ott<small>Finale</small></div>
     <div class="teams">
-      <div class="l"><span class="n me">Rimadesio Aurora</span><span class="p">70</span></div>
-      <div class="w"><span class="n">Pall. Lissone</span><span class="p">72</span></div>
+      <div class="l"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14R">Rimadesio Aurora</span></span><span class="p">70</span></div>
+      <div class="w"><span class="n"><span class="tl" role="button" tabindex="0" data-tm="PALL. LISSONE" data-ch="U14R">Pall. Lissone</span></span><span class="p">72</span></div>
     </div><span class="badge P">P</span>
     <div class="meta"><span class="tag U14R">U14 Reg.</span> 2ª andata · gara 007561 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary>Info gara</summary>
@@ -356,8 +377,8 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 11 ott<small>Finale</small></div>
     <div class="teams">
-      <div class="l"><span class="n">Fanaiman Basket Costa</span><span class="p">55</span></div>
-      <div class="w"><span class="n me">Rimadesio Aurora</span><span class="p">74</span></div>
+      <div class="l"><span class="n"><span class="tl" role="button" tabindex="0" data-tm="Fanaiman BASKET COSTA" data-ch="U13G">Fanaiman Basket Costa</span></span><span class="p">55</span></div>
+      <div class="w"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p">74</span></div>
     </div><span class="badge V">V</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 1ª andata · gara 009619 · <a href="https://www.google.com/maps/search/?api=1&query=PALESTRA%20COMUNALE%20Via%20Verdi%20s.n.c.%20COSTA%20MASNAGA%20LC" target="_blank" rel="noopener">PALESTRA COMUNALE, COSTA MASNAGA</a></div>
     <details class="minfo"><summary>Info gara</summary>
@@ -366,8 +387,8 @@ td.uf{color:var(--uf)}
   </div></div><details class="more"><summary class="btn ghost">Tutti i risultati (8)</summary><div class="list" style="margin-top:8px"><div class="row">
     <div class="d">dom 11 ott<small>Finale</small></div>
     <div class="teams">
-      <div class="l"><span class="n me">Rimadesio Aurora</span><span class="p">90</span></div>
-      <div class="w"><span class="n">C.A.T. Vigevano</span><span class="p">95</span></div>
+      <div class="l"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p">90</span></div>
+      <div class="w"><span class="n"><span class="tl" role="button" tabindex="0" data-tm="C.A.T. VIGEVANO" data-ch="U14G">C.A.T. Vigevano</span></span><span class="p">95</span></div>
     </div><span class="badge P">P</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 2ª andata · gara 006361 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary>Info gara</summary>
@@ -376,8 +397,8 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 10 ott<small>Finale</small></div>
     <div class="teams">
-      <div class="l"><span class="n">Incanet BK Cesano Seveso</span><span class="p">57</span></div>
-      <div class="w"><span class="n me">Rimadesio Aurora</span><span class="p">65</span></div>
+      <div class="l"><span class="n"><span class="tl" role="button" tabindex="0" data-tm="INCANET BK CESANO SEVESO" data-ch="U14R">Incanet BK Cesano Seveso</span></span><span class="p">57</span></div>
+      <div class="w"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14R">Rimadesio Aurora</span></span><span class="p">65</span></div>
     </div><span class="badge V">V</span>
     <div class="meta"><span class="tag U14R">U14 Reg.</span> 1ª andata · gara 007558 · <a href="https://www.google.com/maps/search/?api=1&query=Palestra%20Altopiano%20Via%20Groane%2C%2010%20SEVESO%20MB" target="_blank" rel="noopener">Palestra Altopiano, SEVESO</a></div>
     <details class="minfo"><summary>Info gara</summary>
@@ -386,139 +407,19 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 3 ott<small>Finale</small></div>
     <div class="teams">
-      <div class="l"><span class="n">Robur et Fides Varese</span><span class="p">65</span></div>
-      <div class="w"><span class="n me">Rimadesio Aurora</span><span class="p">79</span></div>
+      <div class="l"><span class="n"><span class="tl" role="button" tabindex="0" data-tm="ROBUR ET FIDES VARESE" data-ch="U14G">Robur et Fides Varese</span></span><span class="p">65</span></div>
+      <div class="w"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p">79</span></div>
     </div><span class="badge V">V</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 1ª andata · gara 006354 · <a href="https://www.google.com/maps/search/?api=1&query=C.S.%20Campus%20-%20centrale%20Via%20Pirandello%2031%20VARESE%20VA" target="_blank" rel="noopener">C.S. Campus - centrale, VARESE</a></div>
     <details class="minfo"><summary>Info gara</summary>
     <div class="minfo-b">
     <p class="minfo-st">C.S. Campus - centrale · Via Pirandello 31, VARESE (VA)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
   </div></div></details><h2>Prossime partite</h2><div class="list"><div class="row">
-    <div class="d">sab 21 nov<small>ore 14:00</small></div>
-    <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Pall. Monza Forti e Liberi</span><span class="p"></span></div>
-    </div><span class="badge S">14:00</span>
-    <div class="meta"><span class="tag U13G">U13 Gold</span> 7ª andata · gara 009647 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">PALAZZETTO A. MORO · Via San Pietro 1, DESIO (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">dom 22 nov<small>ore 10:30</small></div>
-    <div class="teams">
-      <div class=""><span class="n">Varese Basket School</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">10:30</span>
-    <div class="meta"><span class="tag U14G">U14 Gold</span> 8ª andata · gara 006395 · <a href="https://www.google.com/maps/search/?api=1&query=Polivalente%20Via%20Gasparotto%2010%20MALNATE%20VA" target="_blank" rel="noopener">Polivalente, MALNATE</a> <span class="dbl">2 partite nello stesso giorno</span></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">Polivalente · Via Gasparotto 10, MALNATE (VA)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">dom 22 nov<small>ore 15:00</small></div>
-    <div class="teams">
-      <div class=""><span class="n">Pall. Lissone</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
-    <div class="meta"><span class="tag U14R">U14 Reg.</span> 2ª ritorno · gara 007576 · <a href="https://www.google.com/maps/search/?api=1&query=Palazzetto%20Via%20Caravaggio%20snc%20LISSONE%20MB" target="_blank" rel="noopener">Palazzetto, LISSONE</a> <span class="dbl">2 partite nello stesso giorno</span></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">Palazzetto · Via Caravaggio snc, LISSONE (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">sab 28 nov<small>ore 15:20</small></div>
-    <div class="teams">
-      <div class=""><span class="n">Social O.S.A. Milano</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">15:20</span>
-    <div class="meta"><span class="tag U13G">U13 Gold</span> 8ª andata · gara 009653 · <a href="https://www.google.com/maps/search/?api=1&query=Palapavoni%20Via%20Benigno%20Crespi%2030%20MILANO%20MI" target="_blank" rel="noopener">Palapavoni, MILANO</a></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">Palapavoni · Via Benigno Crespi 30, MILANO (MI)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">dom 29 nov<small>ore 11:30</small></div>
-    <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">SG.SPORT Arese</span><span class="p"></span></div>
-    </div><span class="badge S">11:30</span>
-    <div class="meta"><span class="tag U14G">U14 Gold</span> 9ª andata · gara 006404 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a> <span class="dbl">2 partite nello stesso giorno</span></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">PALAZZETTO A. MORO · Via San Pietro 1, DESIO (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div></div><details class="more"><summary class="btn ghost">Tutto il calendario (31)</summary><div class="list" style="margin-top:8px"><div class="row">
-    <div class="d">dom 29 nov<small>ore 18:00</small></div>
-    <div class="teams">
-      <div class=""><span class="n">Masters Carate</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">18:00</span>
-    <div class="meta"><span class="tag U14R">U14 Reg.</span> 3ª ritorno · gara 007578 · <a href="https://www.google.com/maps/search/?api=1&query=PALA%20BCC%20VIA%20TOMMASO%20GROSSI%2012%20CARATE%20BRIANZA%20MB" target="_blank" rel="noopener">PALA BCC, CARATE BRIANZA</a> <span class="dbl">2 partite nello stesso giorno</span></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">PALA BCC · VIA TOMMASO GROSSI 12, CARATE BRIANZA (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">sab 5 dic<small>ore 15:00</small></div>
-    <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Virtus Pall. Cermenate</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
-    <div class="meta"><span class="tag U13G">U13 Gold</span> 9ª andata · gara 009659 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">PALAZZETTO A. MORO · Via San Pietro 1, DESIO (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">dom 6 dic<small>ore 15:30</small></div>
-    <div class="teams">
-      <div class=""><span class="n">Armani Olimpia Milano</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">15:30</span>
-    <div class="meta"><span class="tag U14G">U14 Gold</span> 10ª andata · gara 006408 · <a href="https://www.google.com/maps/search/?api=1&query=SPORT%20VILLAGE%20ASSAGO%20-Palestra%20Via%20di%20Vittorio%201%20ASSAGO%20MI" target="_blank" rel="noopener">SPORT VILLAGE ASSAGO -Palestra, ASSAGO</a> <span class="dbl">2 partite nello stesso giorno</span></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">SPORT VILLAGE ASSAGO -Palestra · Via di Vittorio 1, ASSAGO (MI)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">dom 6 dic<small>ore 16:30</small></div>
-    <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Lesmo 2004</span><span class="p"></span></div>
-    </div><span class="badge S">16:30</span>
-    <div class="meta"><span class="tag U14R">U14 Reg.</span> 4ª ritorno · gara 007583 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a> <span class="dbl">2 partite nello stesso giorno</span></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">PALAZZETTO A. MORO · Via San Pietro 1, DESIO (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">mer 9 dic<small>ore 19:45</small></div>
-    <div class="teams">
-      <div class=""><span class="n">Basket Seregno</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">19:45</span>
-    <div class="meta"><span class="tag U14R">U14 Reg.</span> 5ª ritorno · gara 007586 · <a href="https://www.google.com/maps/search/?api=1&query=Scuole%20Medie%20Via%20Carroccio%2051%2F53%20SEREGNO%20MB" target="_blank" rel="noopener">Scuole Medie, SEREGNO</a></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">Scuole Medie · Via Carroccio 51/53, SEREGNO (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">sab 12 dic<small>ore 15:00</small></div>
-    <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Fanaiman Basket Costa</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
-    <div class="meta"><span class="tag U13G">U13 Gold</span> 1ª ritorno · gara 009662 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">PALAZZETTO A. MORO · Via San Pietro 1, DESIO (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
-    <div class="d">dom 13 dic<small>ore 16:30</small></div>
-    <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">G.S. San Martino</span><span class="p"></span></div>
-    </div><span class="badge S">16:30</span>
-    <div class="meta"><span class="tag U14G">U14 Gold</span> 11ª andata · gara 006413 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
-    <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
-    <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
-    <p class="minfo-st">PALAZZETTO A. MORO · Via San Pietro 1, DESIO (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
     <div class="d">sab 19 dic<small>ore 17:00</small></div>
     <div class="teams">
-      <div class=""><span class="n">Pallacanestro Cantu&#39;</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">17:00</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 2ª ritorno · gara 009669 · <a href="https://www.google.com/maps/search/?api=1&query=Centro%20Sport.%20'Toto%20Caimi'%20Via%20Francesco%20Baracca%2056%20CANTU'%20CO" target="_blank" rel="noopener">Centro Sport. &#39;Toto Caimi&#39;, CANTU&#39;</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -526,9 +427,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 20 dic<small>ore 11:30</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Robur et Fides Varese</span><span class="p"></span></div>
-    </div><span class="badge S">11:30</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="ROBUR ET FIDES VARESE" data-ch="U14G">Robur et Fides Varese</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 1ª ritorno · gara 006421 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -536,9 +437,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 9 gen<small>ore 15:00</small></div>
     <div class="teams">
-      <div class=""><span class="n">C.A.T. Vigevano</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="C.A.T. VIGEVANO" data-ch="U14G">C.A.T. Vigevano</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 2ª ritorno · gara 006430 · <a href="https://www.google.com/maps/search/?api=1&query=PALAELACHEM%20Via%20Gravellona%20(v.%20Cappuccini)%20VIGEVANO%20PV" target="_blank" rel="noopener">PALAELACHEM, VIGEVANO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -546,9 +447,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 10 gen<small>ore 16:30</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Urania Milano</span><span class="p"></span></div>
-    </div><span class="badge S">16:30</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="URANIA MILANO" data-ch="U13G">Urania Milano</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 3ª ritorno · gara 009676 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -556,19 +457,19 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 16 gen<small>ore 15:00</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Pall. Bernareggio 99</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="PALL. BERNAREGGIO 99" data-ch="U13G">Pall. Bernareggio 99</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 4ª ritorno · gara 009677 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
     <p class="minfo-st">PALAZZETTO A. MORO · Via San Pietro 1, DESIO (MB)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div><div class="row">
+  </div></div><details class="more"><summary class="btn ghost">Tutto il calendario (19)</summary><div class="list" style="margin-top:8px"><div class="row">
     <div class="d">dom 17 gen<small>ore 11:30</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">A.B.A. Legnano</span><span class="p"></span></div>
-    </div><span class="badge S">11:30</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="A.B.A. LEGNANO" data-ch="U14G">A.B.A. Legnano</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 3ª ritorno · gara 006432 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -576,9 +477,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 23 gen<small>ore 15:00</small></div>
     <div class="teams">
-      <div class=""><span class="n">Rhinos Robbiate</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="RHINOS ROBBIATE" data-ch="U13G">Rhinos Robbiate</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 5ª ritorno · gara 009682 · <a href="https://www.google.com/maps/search/?api=1&query=Palestra%20Montello%20Via%20Montello%20s.n.c.%20MERATE%20LC" target="_blank" rel="noopener">Palestra Montello, MERATE</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -586,9 +487,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 24 gen<small>ore 11:00</small></div>
     <div class="teams">
-      <div class=""><span class="n">HUB del Sempione</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">11:00</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="HUB DEL SEMPIONE" data-ch="U14G">HUB del Sempione</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 4ª ritorno · gara 006442 · <a href="https://www.google.com/maps/search/?api=1&query=PALESTRA%20COMUNALE%20Via%20Sottocosta%20GALLARATE%20VA" target="_blank" rel="noopener">PALESTRA COMUNALE, GALLARATE</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -596,9 +497,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 30 gen<small>ore 15:00</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">A.B.A. Legnano</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="A.B.A. LEGNANO" data-ch="U13G">A.B.A. Legnano</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 6ª ritorno · gara 009689 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -606,9 +507,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 31 gen<small>ore 11:00</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Legnano Knights</span><span class="p"></span></div>
-    </div><span class="badge S">11:00</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="LEGNANO KNIGHTS" data-ch="U14G">Legnano Knights</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 5ª ritorno · gara 006447 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -616,9 +517,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 6 feb<small>ore 15:00</small></div>
     <div class="teams">
-      <div class=""><span class="n">Pall. Bernareggio 99</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="PALL. BERNAREGGIO 99" data-ch="U14G">Pall. Bernareggio 99</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 6ª ritorno · gara 006453 · <a href="https://www.google.com/maps/search/?api=1&query=PALESTRA%20COMUNALE%20Via%20Petrarca%201%20BERNAREGGIO%20MB" target="_blank" rel="noopener">PALESTRA COMUNALE, BERNAREGGIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -626,9 +527,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 7 feb<small>ore 11:45</small></div>
     <div class="teams">
-      <div class=""><span class="n">Pall. Monza Forti e Liberi</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">11:45</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="PALL. MONZA FORTI E LIBERI" data-ch="U13G">Pall. Monza Forti e Liberi</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 7ª ritorno · gara 009692 · <a href="https://www.google.com/maps/search/?api=1&query=PalaFORTI%20V.le%20C.%20Battisti%2030%20MONZA%20MB" target="_blank" rel="noopener">PalaFORTI, MONZA</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -636,9 +537,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 13 feb<small>ore 15:00</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Social O.S.A. Milano</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="SOCIAL O.S.A. MILANO" data-ch="U13G">Social O.S.A. Milano</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 8ª ritorno · gara 009700 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -646,9 +547,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 14 feb<small>ore 15:00</small></div>
     <div class="teams">
-      <div class=""><span class="n">Pallacanestro Cantu&#39;</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U14G">Pallacanestro Cantu&#39;</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 7ª ritorno · gara 006456 · <a href="https://www.google.com/maps/search/?api=1&query=Centro%20Sport.%20'Toto%20Caimi'%20Via%20Francesco%20Baracca%2056%20CANTU'%20CO" target="_blank" rel="noopener">Centro Sport. &#39;Toto Caimi&#39;, CANTU&#39;</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -656,9 +557,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 20 feb<small>ore 15:00</small></div>
     <div class="teams">
-      <div class=""><span class="n">Virtus Pall. Cermenate</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">15:00</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="VIRTUS PALL. CERMENATE" data-ch="U13G">Virtus Pall. Cermenate</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U13G">U13 Gold</span> 9ª ritorno · gara 009703 · <a href="https://www.google.com/maps/search/?api=1&query=Palestra%20'R.%20Malacarne'%20Via%20Montale%201%20CERMENATE%20CO" target="_blank" rel="noopener">Palestra &#39;R. Malacarne&#39;, CERMENATE</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -666,9 +567,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 21 feb<small>ore 11:30</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Varese Basket School</span><span class="p"></span></div>
-    </div><span class="badge S">11:30</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="VARESE BASKET SCHOOL" data-ch="U14G">Varese Basket School</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 8ª ritorno · gara 006464 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -676,9 +577,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 28 feb<small>ore 11:30</small></div>
     <div class="teams">
-      <div class=""><span class="n">SG.SPORT Arese</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">11:30</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="SG.Sport Arese" data-ch="U14G">SG.SPORT Arese</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 9ª ritorno · gara 006470 · <a href="https://www.google.com/maps/search/?api=1&query=PalaCICI%20(C.S.%20Davide%20Ancilotto)%20piazza%20dello%20Sport%206%20ARESE%20MI" target="_blank" rel="noopener">PalaCICI (C.S. Davide Ancilotto), ARESE</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -686,9 +587,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">dom 14 mar<small>ore 11:30</small></div>
     <div class="teams">
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-      <div class=""><span class="n">Armani Olimpia Milano</span><span class="p"></span></div>
-    </div><span class="badge S">11:30</span>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="ARMANI OLIMPIA MILANO" data-ch="U14G">Armani Olimpia Milano</span></span><span class="p"></span></div>
+    </div><span class="badge S">Casa</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 10ª ritorno · gara 006478 · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">PALAZZETTO A. MORO, DESIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -696,9 +597,9 @@ td.uf{color:var(--uf)}
   </div><div class="row">
     <div class="d">sab 20 mar<small>ore 17:45</small></div>
     <div class="teams">
-      <div class=""><span class="n">G.S. San Martino</span><span class="p"></span></div>
-      <div class=""><span class="n me">Rimadesio Aurora</span><span class="p"></span></div>
-    </div><span class="badge S">17:45</span>
+      <div class=""><span class="n"><span class="tl" role="button" tabindex="0" data-tm="G.S. SAN MARTINO" data-ch="U14G">G.S. San Martino</span></span><span class="p"></span></div>
+      <div class=""><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p"></span></div>
+    </div><span class="badge S">Fuori</span>
     <div class="meta"><span class="tag U14G">U14 Gold</span> 11ª ritorno · gara 006479 · <a href="https://www.google.com/maps/search/?api=1&query=Centro%20Sportivo%20Comunale%20Via%20Verdi%2011%20SAN%20MARTINO%20SICCOMARIO%20PV" target="_blank" rel="noopener">Centro Sportivo Comunale, SAN MARTINO SICCOMARIO</a></div>
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
@@ -710,10 +611,10 @@ td.uf{color:var(--uf)}
         <button type="button" data-exp="all" aria-pressed="false">Tutta la stagione</button>
       </div>
       <button type="button" class="chip" data-expch="U13G" aria-pressed="true">U13-G</button><button type="button" class="chip" data-expch="U14G" aria-pressed="true">U14-G</button><button type="button" class="chip" data-expch="U14R" aria-pressed="true">U14-R</button>
-      <span class="exp-msg">31 partite</span>
+      <span class="exp-msg">19 partite</span>
     </div>
     <div class="exp-prev"><table><thead><tr><th>Giornata</th><th>A/R</th><th>Campionato</th><th>Casa</th><th>Ospiti</th><th class="skip">Giorno</th><th>Data</th><th>Ora</th><th class="skip">DataOra</th><th>Impianto</th><th>Indirizzo</th></tr></thead>
-      <tbody><tr><td>7</td><td>A</td><td>U13-G</td><td>Rimadesio AURORA</td><td>PALL. MONZA FORTI E LIBERI</td><td class="skip">formula</td><td>21/11/2026</td><td>14:00</td><td class="skip">formula</td><td>PALAZZETTO A. MORO</td><td>Via San Pietro 1 DESIO (MB)</td></tr><tr><td>8</td><td>A</td><td>U14-G</td><td>VARESE BASKET SCHOOL</td><td>Rimadesio AURORA</td><td class="skip">formula</td><td>22/11/2026</td><td>10:30</td><td class="skip">formula</td><td>Polivalente</td><td>Via Gasparotto 10 MALNATE (VA)</td></tr><tr><td>2</td><td>R</td><td>U14-R</td><td>PALL. LISSONE</td><td>Rimadesio AURORA</td><td class="skip">formula</td><td>22/11/2026</td><td>15:00</td><td class="skip">formula</td><td>Palazzetto</td><td>Via Caravaggio snc LISSONE (MB)</td></tr><tr><td colspan="11" class="skip">… altre 28</td></tr></tbody></table></div>
+      <tbody><tr><td>2</td><td>R</td><td>U13-G</td><td>PALLACANESTRO CANTU&#39;</td><td>Rimadesio AURORA</td><td class="skip">formula</td><td>19/12/2026</td><td>17:00</td><td class="skip">formula</td><td>Centro Sport. &#39;Toto Caimi&#39;</td><td>Via Francesco Baracca 56 CANTU&#39; (CO)</td></tr><tr><td>1</td><td>R</td><td>U14-G</td><td>Rimadesio AURORA</td><td>ROBUR ET FIDES VARESE</td><td class="skip">formula</td><td>20/12/2026</td><td>11:30</td><td class="skip">formula</td><td>PALAZZETTO A. MORO</td><td>Via San Pietro 1 DESIO (MB)</td></tr><tr><td>2</td><td>R</td><td>U14-G</td><td>C.A.T. VIGEVANO</td><td>Rimadesio AURORA</td><td class="skip">formula</td><td>09/01/2027</td><td>15:00</td><td class="skip">formula</td><td>PALAELACHEM</td><td>Via Gravellona (v. Cappuccini) VIGEVANO (PV)</td></tr><tr><td colspan="11" class="skip">… altre 16</td></tr></tbody></table></div>
     <div class="exp-actions">
       <button type="button" class="btn" id="exp-csv">Scarica CSV</button>
       <span class="exp-msg">oppure copia a blocchi, per incollare saltando le colonne con formula:</span>
@@ -731,12 +632,12 @@ td.uf{color:var(--uf)}
     <div class="seg" role="group" aria-label="Vista"><button type="button" data-view="cls" aria-pressed="true">Classifica</button><button type="button" data-view="cal" aria-pressed="false">Calendario</button></div>
   </div><div class="tablebox"><table>
     <thead><tr><th>#</th><th class="tm">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>P</th><th class="xs">PF</th><th class="xs">PS</th><th title="Quoziente canestri: punti fatti diviso punti subiti">Quoz.</th><th class="xs" title="Vinte-perse nelle ultime 5 partite">L5</th><th title="Serie in corso: V = vittorie di fila, P = sconfitte di fila">STRK</th></tr></thead>
-    <tbody><tr class="  "><td class="pos">1</td><td class="tm">Pallacanestro Cantu&#39;</td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">161</td><td class="xs">119</td><td>1,353</td><td class="xs">2-0</td><td><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">2</td><td class="tm">Pall. Bernareggio 99</td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">119</td><td class="xs">94</td><td>1,266</td><td class="xs">2-0</td><td><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">3</td><td class="tm">Social O.S.A. Milano</td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">124</td><td class="xs">108</td><td>1,148</td><td class="xs">2-0</td><td><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">4</td><td class="tm">Urania Milano</td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">62</td><td class="xs">82</td><td>0,756</td><td class="xs">1-1</td><td><span class="strk V">V1</span></td></tr><tr class="aur  "><td class="pos">5</td><td class="tm">Rimadesio Aurora</td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">151</td><td class="xs">134</td><td>1,127</td><td class="xs">1-1</td><td><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">6</td><td class="tm">Pall. Monza Forti e Liberi</td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">75</td><td class="xs">70</td><td>1,071</td><td class="xs">1-1</td><td><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">7</td><td class="tm">Virtus Pall. Cermenate</td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">108</td><td class="xs">126</td><td>0,857</td><td class="xs">1-1</td><td><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">8</td><td class="tm">Fanaiman Basket Costa</td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">114</td><td class="xs">134</td><td>0,851</td><td class="xs">0-2</td><td><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">9</td><td class="tm">A.B.A. Legnano</td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">102</td><td class="xs">120</td><td>0,850</td><td class="xs">0-2</td><td><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">10</td><td class="tm">Rhinos Robbiate</td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">113</td><td class="xs">142</td><td>0,796</td><td class="xs">0-2</td><td><span class="strk P">P2</span></td></tr></tbody>
-  </table></div><p class="note">2 punti a vittoria. A pari punti (art. 62 regolamento gare FIP): tra due squadre contano gli scontri diretti (vittorie, poi quoziente canestri), poi il quoziente su tutto il girone; tra tre o più si fa la classifica dei soli scontri diretti tra loro. <a href="https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=RLO&sesso=M&codice_campionato=U13G/M&codice_fase=1&codice_girone=85667" target="_blank" rel="noopener">Girone B su fip.it</a></p></section>
+    <tbody><tr class="  "><td class="pos">1</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">161</td><td class="xs">119</td><td>1,353</td><td class="xs">2-0</td><td><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">2</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="PALL. BERNAREGGIO 99" data-ch="U13G">Pall. Bernareggio 99</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">119</td><td class="xs">94</td><td>1,266</td><td class="xs">2-0</td><td><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">3</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="SOCIAL O.S.A. MILANO" data-ch="U13G">Social O.S.A. Milano</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">124</td><td class="xs">108</td><td>1,148</td><td class="xs">2-0</td><td><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">4</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="URANIA MILANO" data-ch="U13G">Urania Milano</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">62</td><td class="xs">82</td><td>0,756</td><td class="xs">1-1</td><td><span class="strk V">V1</span></td></tr><tr class="aur  "><td class="pos">5</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">151</td><td class="xs">134</td><td>1,127</td><td class="xs">1-1</td><td><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">6</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="PALL. MONZA FORTI E LIBERI" data-ch="U13G">Pall. Monza Forti e Liberi</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">75</td><td class="xs">70</td><td>1,071</td><td class="xs">1-1</td><td><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">7</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="VIRTUS PALL. CERMENATE" data-ch="U13G">Virtus Pall. Cermenate</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">108</td><td class="xs">126</td><td>0,857</td><td class="xs">1-1</td><td><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">8</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="Fanaiman BASKET COSTA" data-ch="U13G">Fanaiman Basket Costa</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">114</td><td class="xs">134</td><td>0,851</td><td class="xs">0-2</td><td><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">9</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="A.B.A. LEGNANO" data-ch="U13G">A.B.A. Legnano</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">102</td><td class="xs">120</td><td>0,850</td><td class="xs">0-2</td><td><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">10</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="RHINOS ROBBIATE" data-ch="U13G">Rhinos Robbiate</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">113</td><td class="xs">142</td><td>0,796</td><td class="xs">0-2</td><td><span class="strk P">P2</span></td></tr></tbody>
+  </table></div><p class="note">2 punti a vittoria. A pari punti (art. 62 regolamento gare FIP): tra due squadre contano gli scontri diretti (vittorie, poi quoziente canestri), poi il quoziente su tutto il girone; tra tre o più si fa la classifica dei soli scontri diretti tra loro. Tocca il nome di una squadra per vedere tutte le sue partite. <a href="https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=RLO&sesso=M&codice_campionato=U13G/M&codice_fase=1&codice_girone=85667" target="_blank" rel="noopener">Girone B su fip.it</a></p></section>
     <section class="panel" role="tabpanel" aria-labelledby="t-gen" id="p-gen" data-static><h2>Classifica generale avulsa U13 Gold</h2>
     <div class="tablebox"><table>
     <thead><tr><th>#</th><th class="tm">Squadra</th><th style="text-align:center">Gir.</th><th>Pt</th><th>G</th><th>V</th><th>P</th><th class="xs">PF</th><th class="xs">PS</th><th title="Quoziente canestri: punti fatti diviso punti subiti">Quoz.</th><th class="xs" title="Vinte-perse nelle ultime 5 partite">L5</th><th class="xs" title="Serie in corso: V = vittorie di fila, P = sconfitte di fila">STRK</th></tr></thead>
-    <tbody><tr class="  "><td class="pos">1</td><td class="tm">Libertas Cernusco</td><td class="gr"><span class="gpill">1° C</span></td><td class="pt uf">4<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>2</td><td>0</td><td class="xs">170</td><td class="xs">78</td><td>2,179</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">2</td><td class="tm">DBMC SA Varese Academy Arcisat</td><td class="gr"><span class="gpill">1° A</span></td><td class="pt uf">4<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>2</td><td>0</td><td class="xs">155</td><td class="xs">105</td><td>1,476</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">3</td><td class="tm">Pallacanestro Cantu&#39;</td><td class="gr"><span class="gpill">1° B</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">161</td><td class="xs">119</td><td>1,353</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  sep"><td class="pos">4</td><td class="tm">Armani Olimpia Milano</td><td class="gr"><span class="gpill">2° A</span></td><td class="pt uf">4<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>2</td><td>0</td><td class="xs">195</td><td class="xs">133</td><td>1,466</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">5</td><td class="tm">Pall. Bernareggio 99</td><td class="gr"><span class="gpill">2° B</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">119</td><td class="xs">94</td><td>1,266</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">6</td><td class="tm">Brescia Academy</td><td class="gr"><span class="gpill">2° C</span></td><td class="pt">2</td><td>1</td><td>1</td><td>0</td><td class="xs">81</td><td class="xs">44</td><td>1,841</td><td class="xs">1-0</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  sep"><td class="pos">7</td><td class="tm">Social O.S.A. Milano</td><td class="gr"><span class="gpill">3° B</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">124</td><td class="xs">108</td><td>1,148</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">8</td><td class="tm">BK Club Cavenago Brianza</td><td class="gr"><span class="gpill">3° C</span></td><td class="pt">2</td><td>1</td><td>1</td><td>0</td><td class="xs">73</td><td class="xs">47</td><td>1,553</td><td class="xs">1-0</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">9</td><td class="tm">Oscom Milano3 Basiglio</td><td class="gr"><span class="gpill">3° A</span></td><td class="pt">2</td><td>1</td><td>1</td><td>0</td><td class="xs">60</td><td class="xs">55</td><td>1,091</td><td class="xs">1-0</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  sep"><td class="pos">10</td><td class="tm">Novella Sentieri Pall. Orzinuo</td><td class="gr"><span class="gpill">4° C</span></td><td class="pt uf">2<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>1</td><td>1</td><td class="xs">159</td><td class="xs">110</td><td>1,445</td><td class="xs">1-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">11</td><td class="tm">Robur et Fides Varese</td><td class="gr"><span class="gpill">4° A</span></td><td class="pt">2</td><td>1</td><td>1</td><td>0</td><td class="xs">61</td><td class="xs">58</td><td>1,052</td><td class="xs">1-0</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">12</td><td class="tm">Urania Milano</td><td class="gr"><span class="gpill">4° B</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">62</td><td class="xs">82</td><td>0,756</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  sep"><td class="pos">13</td><td class="tm">Pol. Brembate Sopra</td><td class="gr"><span class="gpill">5° C</span></td><td class="pt uf">2<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>1</td><td>1</td><td class="xs">147</td><td class="xs">106</td><td>1,387</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="aur  "><td class="pos">14</td><td class="tm">Rimadesio Aurora</td><td class="gr"><span class="gpill">5° B</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">151</td><td class="xs">134</td><td>1,127</td><td class="xs">1-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">15</td><td class="tm">HUB del Sempione</td><td class="gr"><span class="gpill">5° A</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">148</td><td class="xs">143</td><td>1,035</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class=" cut sep"><td class="pos">16</td><td class="tm">Pall. Monza Forti e Liberi</td><td class="gr"><span class="gpill">6° B</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">75</td><td class="xs">70</td><td>1,071</td><td class="xs">1-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">17</td><td class="tm">Varese Basket School</td><td class="gr"><span class="gpill">6° A</span></td><td class="pt uf">2<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>1</td><td>1</td><td class="xs">174</td><td class="xs">184</td><td>0,946</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">18</td><td class="tm">Seriana BK 75</td><td class="gr"><span class="gpill">6° C</span></td><td class="pt uf">2<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>1</td><td>1</td><td class="xs">93</td><td class="xs">126</td><td>0,738</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  sep"><td class="pos">19</td><td class="tm">Virtus Pall. Cermenate</td><td class="gr"><span class="gpill">7° B</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">108</td><td class="xs">126</td><td>0,857</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">20</td><td class="tm">Basket Academy Ticino Lonate</td><td class="gr"><span class="gpill">7° A</span></td><td class="pt">0</td><td>1</td><td>0</td><td>1</td><td class="xs">83</td><td class="xs">93</td><td>0,892</td><td class="xs">0-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">21</td><td class="tm">Caluschese Basket</td><td class="gr"><span class="gpill">7° C</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>0</td><td>2</td><td class="xs">97</td><td class="xs">152</td><td>0,638</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  sep"><td class="pos">22</td><td class="tm">Fanaiman Basket Costa</td><td class="gr"><span class="gpill">8° B</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">114</td><td class="xs">134</td><td>0,851</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">23</td><td class="tm">Virtus Binasco</td><td class="gr"><span class="gpill">8° A</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>0</td><td>2</td><td class="xs">111</td><td class="xs">143</td><td>0,776</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">24</td><td class="tm">Visconti Brignano</td><td class="gr"><span class="gpill">8° C</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">1</td><td>0</td><td>1</td><td class="xs">33</td><td class="xs">100</td><td>0,330</td><td class="xs">0-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  sep"><td class="pos">25</td><td class="tm">A.B.A. Legnano</td><td class="gr"><span class="gpill">9° B</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">102</td><td class="xs">120</td><td>0,850</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">26</td><td class="tm">C.A.T. Vigevano</td><td class="gr"><span class="gpill">9° A</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>0</td><td>2</td><td class="xs">124</td><td class="xs">161</td><td>0,770</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">27</td><td class="tm">JU.VI. Cremona Basket 1952</td><td class="gr"><span class="gpill">9° C</span></td><td class="pt">0</td><td>1</td><td>0</td><td>1</td><td class="xs">22</td><td class="xs">112</td><td>0,196</td><td class="xs">0-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  sep"><td class="pos">28</td><td class="tm">Rhinos Robbiate</td><td class="gr"><span class="gpill">10° B</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">113</td><td class="xs">142</td><td>0,796</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">29</td><td class="tm">CBC Basketschool Corbetta</td><td class="gr"><span class="gpill">10° A</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">1</td><td>0</td><td>1</td><td class="xs">53</td><td class="xs">89</td><td>0,596</td><td class="xs">0-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">30</td><td class="tm">Future Basket Lodigiano</td><td class="gr"><span class="gpill">10° C</span></td><td class="pt">0</td><td>0</td><td>0</td><td>0</td><td class="xs">0</td><td class="xs">0</td><td>—</td><td class="xs">—</td><td class="xs">—</td></tr></tbody>
+    <tbody><tr class="  "><td class="pos">1</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="LIBERTAS CERNUSCO" data-ch="U13G">Libertas Cernusco</span></td><td class="gr"><span class="gpill">1° C</span></td><td class="pt uf">4<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>2</td><td>0</td><td class="xs">170</td><td class="xs">78</td><td>2,179</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">2</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="DBMC SA VARESE ACADEMY ARCISAT" data-ch="U13G">DBMC SA Varese Academy Arcisat</span></td><td class="gr"><span class="gpill">1° A</span></td><td class="pt uf">4<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>2</td><td>0</td><td class="xs">155</td><td class="xs">105</td><td>1,476</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">3</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span></td><td class="gr"><span class="gpill">1° B</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">161</td><td class="xs">119</td><td>1,353</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  sep"><td class="pos">4</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="ARMANI OLIMPIA MILANO" data-ch="U13G">Armani Olimpia Milano</span></td><td class="gr"><span class="gpill">2° A</span></td><td class="pt uf">4<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>2</td><td>0</td><td class="xs">195</td><td class="xs">133</td><td>1,466</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">5</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="PALL. BERNAREGGIO 99" data-ch="U13G">Pall. Bernareggio 99</span></td><td class="gr"><span class="gpill">2° B</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">119</td><td class="xs">94</td><td>1,266</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">6</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="BRESCIA ACADEMY" data-ch="U13G">Brescia Academy</span></td><td class="gr"><span class="gpill">2° C</span></td><td class="pt">2</td><td>1</td><td>1</td><td>0</td><td class="xs">81</td><td class="xs">44</td><td>1,841</td><td class="xs">1-0</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  sep"><td class="pos">7</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="SOCIAL O.S.A. MILANO" data-ch="U13G">Social O.S.A. Milano</span></td><td class="gr"><span class="gpill">3° B</span></td><td class="pt">4</td><td>2</td><td>2</td><td>0</td><td class="xs">124</td><td class="xs">108</td><td>1,148</td><td class="xs">2-0</td><td class="xs"><span class="strk V">V2</span></td></tr><tr class="  "><td class="pos">8</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="BK CLUB CAVENAGO BRIANZA" data-ch="U13G">BK Club Cavenago Brianza</span></td><td class="gr"><span class="gpill">3° C</span></td><td class="pt">2</td><td>1</td><td>1</td><td>0</td><td class="xs">73</td><td class="xs">47</td><td>1,553</td><td class="xs">1-0</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">9</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="OSCOM MILANO3 BASIGLIO" data-ch="U13G">Oscom Milano3 Basiglio</span></td><td class="gr"><span class="gpill">3° A</span></td><td class="pt">2</td><td>1</td><td>1</td><td>0</td><td class="xs">60</td><td class="xs">55</td><td>1,091</td><td class="xs">1-0</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  sep"><td class="pos">10</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="Novella Sentieri PALL. ORZINUO" data-ch="U13G">Novella Sentieri Pall. Orzinuo</span></td><td class="gr"><span class="gpill">4° C</span></td><td class="pt uf">2<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>1</td><td>1</td><td class="xs">159</td><td class="xs">110</td><td>1,445</td><td class="xs">1-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">11</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="ROBUR ET FIDES VARESE" data-ch="U13G">Robur et Fides Varese</span></td><td class="gr"><span class="gpill">4° A</span></td><td class="pt">2</td><td>1</td><td>1</td><td>0</td><td class="xs">61</td><td class="xs">58</td><td>1,052</td><td class="xs">1-0</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">12</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="URANIA MILANO" data-ch="U13G">Urania Milano</span></td><td class="gr"><span class="gpill">4° B</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">62</td><td class="xs">82</td><td>0,756</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  sep"><td class="pos">13</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="POL. BREMBATE SOPRA" data-ch="U13G">Pol. Brembate Sopra</span></td><td class="gr"><span class="gpill">5° C</span></td><td class="pt uf">2<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>1</td><td>1</td><td class="xs">147</td><td class="xs">106</td><td>1,387</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="aur  "><td class="pos">14</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></td><td class="gr"><span class="gpill">5° B</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">151</td><td class="xs">134</td><td>1,127</td><td class="xs">1-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">15</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="HUB DEL SEMPIONE" data-ch="U13G">HUB del Sempione</span></td><td class="gr"><span class="gpill">5° A</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">148</td><td class="xs">143</td><td>1,035</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class=" cut sep"><td class="pos">16</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="PALL. MONZA FORTI E LIBERI" data-ch="U13G">Pall. Monza Forti e Liberi</span></td><td class="gr"><span class="gpill">6° B</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">75</td><td class="xs">70</td><td>1,071</td><td class="xs">1-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">17</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="VARESE BASKET SCHOOL" data-ch="U13G">Varese Basket School</span></td><td class="gr"><span class="gpill">6° A</span></td><td class="pt uf">2<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>1</td><td>1</td><td class="xs">174</td><td class="xs">184</td><td>0,946</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">18</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="SERIANA BK 75" data-ch="U13G">Seriana BK 75</span></td><td class="gr"><span class="gpill">6° C</span></td><td class="pt uf">2<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>1</td><td>1</td><td class="xs">93</td><td class="xs">126</td><td>0,738</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  sep"><td class="pos">19</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="VIRTUS PALL. CERMENATE" data-ch="U13G">Virtus Pall. Cermenate</span></td><td class="gr"><span class="gpill">7° B</span></td><td class="pt">2</td><td>2</td><td>1</td><td>1</td><td class="xs">108</td><td class="xs">126</td><td>0,857</td><td class="xs">1-1</td><td class="xs"><span class="strk V">V1</span></td></tr><tr class="  "><td class="pos">20</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="BASKET ACADEMY TICINO LONATE" data-ch="U13G">Basket Academy Ticino Lonate</span></td><td class="gr"><span class="gpill">7° A</span></td><td class="pt">0</td><td>1</td><td>0</td><td>1</td><td class="xs">83</td><td class="xs">93</td><td>0,892</td><td class="xs">0-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">21</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="CALUSCHESE BASKET" data-ch="U13G">Caluschese Basket</span></td><td class="gr"><span class="gpill">7° C</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>0</td><td>2</td><td class="xs">97</td><td class="xs">152</td><td>0,638</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  sep"><td class="pos">22</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="Fanaiman BASKET COSTA" data-ch="U13G">Fanaiman Basket Costa</span></td><td class="gr"><span class="gpill">8° B</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">114</td><td class="xs">134</td><td>0,851</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">23</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="VIRTUS BINASCO" data-ch="U13G">Virtus Binasco</span></td><td class="gr"><span class="gpill">8° A</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>0</td><td>2</td><td class="xs">111</td><td class="xs">143</td><td>0,776</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">24</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="VISCONTI BRIGNANO" data-ch="U13G">Visconti Brignano</span></td><td class="gr"><span class="gpill">8° C</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">1</td><td>0</td><td>1</td><td class="xs">33</td><td class="xs">100</td><td>0,330</td><td class="xs">0-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  sep"><td class="pos">25</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="A.B.A. LEGNANO" data-ch="U13G">A.B.A. Legnano</span></td><td class="gr"><span class="gpill">9° B</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">102</td><td class="xs">120</td><td>0,850</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">26</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="C.A.T. VIGEVANO" data-ch="U13G">C.A.T. Vigevano</span></td><td class="gr"><span class="gpill">9° A</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">2</td><td>0</td><td>2</td><td class="xs">124</td><td class="xs">161</td><td>0,770</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">27</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="JU.VI. CREMONA BASKET 1952" data-ch="U13G">JU.VI. Cremona Basket 1952</span></td><td class="gr"><span class="gpill">9° C</span></td><td class="pt">0</td><td>1</td><td>0</td><td>1</td><td class="xs">22</td><td class="xs">112</td><td>0,196</td><td class="xs">0-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  sep"><td class="pos">28</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="RHINOS ROBBIATE" data-ch="U13G">Rhinos Robbiate</span></td><td class="gr"><span class="gpill">10° B</span></td><td class="pt">0</td><td>2</td><td>0</td><td>2</td><td class="xs">113</td><td class="xs">142</td><td>0,796</td><td class="xs">0-2</td><td class="xs"><span class="strk P">P2</span></td></tr><tr class="  "><td class="pos">29</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="CBC BASKETSCHOOL CORBETTA" data-ch="U13G">CBC Basketschool Corbetta</span></td><td class="gr"><span class="gpill">10° A</span></td><td class="pt uf">0<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">1</td><td>0</td><td>1</td><td class="xs">53</td><td class="xs">89</td><td>0,596</td><td class="xs">0-1</td><td class="xs"><span class="strk P">P1</span></td></tr><tr class="  "><td class="pos">30</td><td class="tm"><span class="tl" role="button" tabindex="0" data-tm="FUTURE BASKET LODIGIANO" data-ch="U13G">Future Basket Lodigiano</span></td><td class="gr"><span class="gpill">10° C</span></td><td class="pt">0</td><td>0</td><td>0</td><td>0</td><td class="xs">0</td><td class="xs">0</td><td>—</td><td class="xs">—</td><td class="xs">—</td></tr></tbody>
   </table></div><p class="uflegend"><span class="ufd">●</span> Punti e partite comprendono risultati ufficiosi, non ancora omologati: finché FIP non li omologa, l'ordine può essere diverso da quello di fip.it.</p>
     <div class="legend"><span><span class="zone gold">1–16</span> Tabellone Gold</span><span><span class="zone silver">17–30</span> Tabellone Silver</span></div>
     <p class="note">Le squadre sono ordinate per posizione nel proprio girone: ai posti 1–3 le prime dei tre gironi, ai posti 4–6 le seconde, e così via. A pari posizione decidono i punti in classifica, poi il quoziente canestri. Al 16° posto va la migliore delle tre seste. Alcune squadre hanno giocato meno partite, quindi a metà stagione il confronto tra gironi è solo indicativo.</p></section>
@@ -744,14 +645,14 @@ td.uf{color:var(--uf)}
     <div class="bracket2">
       <div class="side left"><div class="side-h">Lato 1<small>teste di serie 1, 4, 5, 8</small></div>
       <div class="side-scroll"><div class="cols">
-        <div class="bcol"><h4>Ottavi</h4><div class="bm"><div class=""><span class="s">1</span><span class="nm">Libertas Cernusco</span><span class="gpill g" title="Posizione generale 1">1° C</span></div><div class=""><span class="s">16</span><span class="nm">Pall. Monza Forti e Liberi</span><span class="gpill g" title="Posizione generale 16">6° B</span></div></div><div class="bm"><div class=""><span class="s">8</span><span class="nm">BK Club Cavenago Brianza</span><span class="gpill g" title="Posizione generale 8">3° C</span></div><div class=""><span class="s">9</span><span class="nm">Oscom Milano3 Basiglio</span><span class="gpill g" title="Posizione generale 9">3° A</span></div></div><div class="bm"><div class=""><span class="s">4</span><span class="nm">Armani Olimpia Milano</span><span class="gpill g" title="Posizione generale 4">2° A</span></div><div class=""><span class="s">13</span><span class="nm">Pol. Brembate Sopra</span><span class="gpill g" title="Posizione generale 13">5° C</span></div></div><div class="bm"><div class=""><span class="s">5</span><span class="nm">Pall. Bernareggio 99</span><span class="gpill g" title="Posizione generale 5">2° B</span></div><div class=""><span class="s">12</span><span class="nm">Urania Milano</span><span class="gpill g" title="Posizione generale 12">4° B</span></div></div></div>
+        <div class="bcol"><h4>Ottavi</h4><div class="bm"><div class=""><span class="s">1</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="LIBERTAS CERNUSCO" data-ch="U13G">Libertas Cernusco</span></span><span class="gpill g" title="Posizione generale 1">1° C</span></div><div class=""><span class="s">16</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="PALL. MONZA FORTI E LIBERI" data-ch="U13G">Pall. Monza Forti e Liberi</span></span><span class="gpill g" title="Posizione generale 16">6° B</span></div></div><div class="bm"><div class=""><span class="s">8</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="BK CLUB CAVENAGO BRIANZA" data-ch="U13G">BK Club Cavenago Brianza</span></span><span class="gpill g" title="Posizione generale 8">3° C</span></div><div class=""><span class="s">9</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="OSCOM MILANO3 BASIGLIO" data-ch="U13G">Oscom Milano3 Basiglio</span></span><span class="gpill g" title="Posizione generale 9">3° A</span></div></div><div class="bm"><div class=""><span class="s">4</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="ARMANI OLIMPIA MILANO" data-ch="U13G">Armani Olimpia Milano</span></span><span class="gpill g" title="Posizione generale 4">2° A</span></div><div class=""><span class="s">13</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="POL. BREMBATE SOPRA" data-ch="U13G">Pol. Brembate Sopra</span></span><span class="gpill g" title="Posizione generale 13">5° C</span></div></div><div class="bm"><div class=""><span class="s">5</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="PALL. BERNAREGGIO 99" data-ch="U13G">Pall. Bernareggio 99</span></span><span class="gpill g" title="Posizione generale 5">2° B</span></div><div class=""><span class="s">12</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="URANIA MILANO" data-ch="U13G">Urania Milano</span></span><span class="gpill g" title="Posizione generale 12">4° B</span></div></div></div>
         <div class="bcol"><h4>Quarti</h4><div class="bm tbd"><div>Vinc. 1/16</div><div>Vinc. 8/9</div></div><div class="bm tbd"><div>Vinc. 4/13</div><div>Vinc. 5/12</div></div></div>
         <div class="bcol"><h4>Semifinale 1</h4><div class="bm tbd"><div>Vinc. quarto 1</div><div>Vinc. quarto 2</div></div></div>
       </div></div></div>
       <div class="final"><h4>Finale</h4><div class="bm tbd"><div>Vinc. lato 1</div><div>Vinc. lato 2</div></div></div>
       <div class="side right"><div class="side-h">Lato 2<small>teste di serie 2, 3, 6, 7</small></div>
       <div class="side-scroll"><div class="cols">
-        <div class="bcol"><h4>Ottavi</h4><div class="bm"><div class=""><span class="s">2</span><span class="nm">DBMC SA Varese Academy Arcisat</span><span class="gpill g" title="Posizione generale 2">1° A</span></div><div class=""><span class="s">15</span><span class="nm">HUB del Sempione</span><span class="gpill g" title="Posizione generale 15">5° A</span></div></div><div class="bm"><div class=""><span class="s">7</span><span class="nm">Social O.S.A. Milano</span><span class="gpill g" title="Posizione generale 7">3° B</span></div><div class=""><span class="s">10</span><span class="nm">Novella Sentieri Pall. Orzinuo</span><span class="gpill g" title="Posizione generale 10">4° C</span></div></div><div class="bm"><div class=""><span class="s">3</span><span class="nm">Pallacanestro Cantu&#39;</span><span class="gpill g" title="Posizione generale 3">1° B</span></div><div class="mine"><span class="s">14</span><span class="nm">Rimadesio Aurora</span><span class="gpill g" title="Posizione generale 14">5° B</span></div></div><div class="bm"><div class=""><span class="s">6</span><span class="nm">Brescia Academy</span><span class="gpill g" title="Posizione generale 6">2° C</span></div><div class=""><span class="s">11</span><span class="nm">Robur et Fides Varese</span><span class="gpill g" title="Posizione generale 11">4° A</span></div></div></div>
+        <div class="bcol"><h4>Ottavi</h4><div class="bm"><div class=""><span class="s">2</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="DBMC SA VARESE ACADEMY ARCISAT" data-ch="U13G">DBMC SA Varese Academy Arcisat</span></span><span class="gpill g" title="Posizione generale 2">1° A</span></div><div class=""><span class="s">15</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="HUB DEL SEMPIONE" data-ch="U13G">HUB del Sempione</span></span><span class="gpill g" title="Posizione generale 15">5° A</span></div></div><div class="bm"><div class=""><span class="s">7</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="SOCIAL O.S.A. MILANO" data-ch="U13G">Social O.S.A. Milano</span></span><span class="gpill g" title="Posizione generale 7">3° B</span></div><div class=""><span class="s">10</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="Novella Sentieri PALL. ORZINUO" data-ch="U13G">Novella Sentieri Pall. Orzinuo</span></span><span class="gpill g" title="Posizione generale 10">4° C</span></div></div><div class="bm"><div class=""><span class="s">3</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span></span><span class="gpill g" title="Posizione generale 3">1° B</span></div><div class="mine"><span class="s">14</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U13G">Rimadesio Aurora</span></span><span class="gpill g" title="Posizione generale 14">5° B</span></div></div><div class="bm"><div class=""><span class="s">6</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="BRESCIA ACADEMY" data-ch="U13G">Brescia Academy</span></span><span class="gpill g" title="Posizione generale 6">2° C</span></div><div class=""><span class="s">11</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="ROBUR ET FIDES VARESE" data-ch="U13G">Robur et Fides Varese</span></span><span class="gpill g" title="Posizione generale 11">4° A</span></div></div></div>
         <div class="bcol"><h4>Quarti</h4><div class="bm tbd"><div>Vinc. 2/15</div><div>Vinc. 7/10</div></div><div class="bm tbd"><div>Vinc. 3/14</div><div>Vinc. 6/11</div></div></div>
         <div class="bcol"><h4>Semifinale 2</h4><div class="bm tbd"><div>Vinc. quarto 3</div><div>Vinc. quarto 4</div></div></div>
       </div></div></div>
@@ -759,14 +660,14 @@ td.uf{color:var(--uf)}
     <div class="bracket2">
       <div class="side left"><div class="side-h">Lato 1<small>teste di serie 1, 4, 5, 8</small></div>
       <div class="side-scroll"><div class="cols">
-        <div class="bcol"><h4>Ottavi</h4><div class="bm"><div class=""><span class="s">1</span><span class="nm">Varese Basket School</span><span class="gpill g" title="Posizione generale 17">6° A</span></div><div class="bye"><span class="s">16</span><span class="nm">riposo</span><span></span></div></div><div class="bm"><div class=""><span class="s">8</span><span class="nm">Visconti Brignano</span><span class="gpill g" title="Posizione generale 24">8° C</span></div><div class=""><span class="s">9</span><span class="nm">A.B.A. Legnano</span><span class="gpill g" title="Posizione generale 25">9° B</span></div></div><div class="bm"><div class=""><span class="s">4</span><span class="nm">Basket Academy Ticino Lonate</span><span class="gpill g" title="Posizione generale 20">7° A</span></div><div class=""><span class="s">13</span><span class="nm">CBC Basketschool Corbetta</span><span class="gpill g" title="Posizione generale 29">10° A</span></div></div><div class="bm"><div class=""><span class="s">5</span><span class="nm">Caluschese Basket</span><span class="gpill g" title="Posizione generale 21">7° C</span></div><div class=""><span class="s">12</span><span class="nm">Rhinos Robbiate</span><span class="gpill g" title="Posizione generale 28">10° B</span></div></div></div>
+        <div class="bcol"><h4>Ottavi</h4><div class="bm"><div class=""><span class="s">1</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="VARESE BASKET SCHOOL" data-ch="U13G">Varese Basket School</span></span><span class="gpill g" title="Posizione generale 17">6° A</span></div><div class="bye"><span class="s">16</span><span class="nm">riposo</span><span></span></div></div><div class="bm"><div class=""><span class="s">8</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="VISCONTI BRIGNANO" data-ch="U13G">Visconti Brignano</span></span><span class="gpill g" title="Posizione generale 24">8° C</span></div><div class=""><span class="s">9</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="A.B.A. LEGNANO" data-ch="U13G">A.B.A. Legnano</span></span><span class="gpill g" title="Posizione generale 25">9° B</span></div></div><div class="bm"><div class=""><span class="s">4</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="BASKET ACADEMY TICINO LONATE" data-ch="U13G">Basket Academy Ticino Lonate</span></span><span class="gpill g" title="Posizione generale 20">7° A</span></div><div class=""><span class="s">13</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="CBC BASKETSCHOOL CORBETTA" data-ch="U13G">CBC Basketschool Corbetta</span></span><span class="gpill g" title="Posizione generale 29">10° A</span></div></div><div class="bm"><div class=""><span class="s">5</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="CALUSCHESE BASKET" data-ch="U13G">Caluschese Basket</span></span><span class="gpill g" title="Posizione generale 21">7° C</span></div><div class=""><span class="s">12</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="RHINOS ROBBIATE" data-ch="U13G">Rhinos Robbiate</span></span><span class="gpill g" title="Posizione generale 28">10° B</span></div></div></div>
         <div class="bcol"><h4>Quarti</h4><div class="bm tbd"><div>Vinc. 1/16</div><div>Vinc. 8/9</div></div><div class="bm tbd"><div>Vinc. 4/13</div><div>Vinc. 5/12</div></div></div>
         <div class="bcol"><h4>Semifinale 1</h4><div class="bm tbd"><div>Vinc. quarto 1</div><div>Vinc. quarto 2</div></div></div>
       </div></div></div>
       <div class="final"><h4>Finale</h4><div class="bm tbd"><div>Vinc. lato 1</div><div>Vinc. lato 2</div></div></div>
       <div class="side right"><div class="side-h">Lato 2<small>teste di serie 2, 3, 6, 7</small></div>
       <div class="side-scroll"><div class="cols">
-        <div class="bcol"><h4>Ottavi</h4><div class="bm"><div class=""><span class="s">2</span><span class="nm">Seriana BK 75</span><span class="gpill g" title="Posizione generale 18">6° C</span></div><div class="bye"><span class="s">15</span><span class="nm">riposo</span><span></span></div></div><div class="bm"><div class=""><span class="s">7</span><span class="nm">Virtus Binasco</span><span class="gpill g" title="Posizione generale 23">8° A</span></div><div class=""><span class="s">10</span><span class="nm">C.A.T. Vigevano</span><span class="gpill g" title="Posizione generale 26">9° A</span></div></div><div class="bm"><div class=""><span class="s">3</span><span class="nm">Virtus Pall. Cermenate</span><span class="gpill g" title="Posizione generale 19">7° B</span></div><div class=""><span class="s">14</span><span class="nm">Future Basket Lodigiano</span><span class="gpill g" title="Posizione generale 30">10° C</span></div></div><div class="bm"><div class=""><span class="s">6</span><span class="nm">Fanaiman Basket Costa</span><span class="gpill g" title="Posizione generale 22">8° B</span></div><div class=""><span class="s">11</span><span class="nm">JU.VI. Cremona Basket 1952</span><span class="gpill g" title="Posizione generale 27">9° C</span></div></div></div>
+        <div class="bcol"><h4>Ottavi</h4><div class="bm"><div class=""><span class="s">2</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="SERIANA BK 75" data-ch="U13G">Seriana BK 75</span></span><span class="gpill g" title="Posizione generale 18">6° C</span></div><div class="bye"><span class="s">15</span><span class="nm">riposo</span><span></span></div></div><div class="bm"><div class=""><span class="s">7</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="VIRTUS BINASCO" data-ch="U13G">Virtus Binasco</span></span><span class="gpill g" title="Posizione generale 23">8° A</span></div><div class=""><span class="s">10</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="C.A.T. VIGEVANO" data-ch="U13G">C.A.T. Vigevano</span></span><span class="gpill g" title="Posizione generale 26">9° A</span></div></div><div class="bm"><div class=""><span class="s">3</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="VIRTUS PALL. CERMENATE" data-ch="U13G">Virtus Pall. Cermenate</span></span><span class="gpill g" title="Posizione generale 19">7° B</span></div><div class=""><span class="s">14</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="FUTURE BASKET LODIGIANO" data-ch="U13G">Future Basket Lodigiano</span></span><span class="gpill g" title="Posizione generale 30">10° C</span></div></div><div class="bm"><div class=""><span class="s">6</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="Fanaiman BASKET COSTA" data-ch="U13G">Fanaiman Basket Costa</span></span><span class="gpill g" title="Posizione generale 22">8° B</span></div><div class=""><span class="s">11</span><span class="nm"><span class="tl" role="button" tabindex="0" data-tm="JU.VI. CREMONA BASKET 1952" data-ch="U13G">JU.VI. Cremona Basket 1952</span></span><span class="gpill g" title="Posizione generale 27">9° C</span></div></div></div>
         <div class="bcol"><h4>Quarti</h4><div class="bm tbd"><div>Vinc. 2/15</div><div>Vinc. 7/10</div></div><div class="bm tbd"><div>Vinc. 3/14</div><div>Vinc. 6/11</div></div></div>
         <div class="bcol"><h4>Semifinale 2</h4><div class="bm tbd"><div>Vinc. quarto 3</div><div>Vinc. quarto 4</div></div></div>
       </div></div></div>
@@ -894,6 +795,9 @@ const TEAM_RE=/RIMADESIO|AURORA DESIO/;
 const SNAPSHOT_AT='2026-10-20T12:30:00+02:00';
 const GOLD_SPOTS=16;            // U13 Gold: posti nel tabellone Gold (prime 5 di ogni girone + migliore sesta)
 const U14_CUT=3;                // U14 Regionale: prime 3 di ogni girone alla seconda fase Silver
+const U14_PHASE2='dal 10 gennaio'; // inizio seconda fase U14 Regionale (formula 2026/27)
+// Girone finito: tutte le partite hanno un risultato (anche ufficioso)
+const phaseDone=(ch,k)=>{const ms=DATA[ch][k]||[];return ms.length>0&&ms.every(m=>m.played)};
 const U14G_DIRECT=6, U14G_PLAYIN_TO=10; // U14 Gold: 1–6 tabellone Gold, 7–10 play-in, poi Silver
 // Tabellone tennistico a 16: ordine degli ottavi dall'alto in basso
 // Ordine del regolamento U13 Gold: lato sinistro 1-16, 8-9, 4-13, 5-12; lato destro 2-15, 7-10, 3-14, 6-11
@@ -965,6 +869,8 @@ const fipUrl=(C,k)=>{const G=C.gironi.find(G=>G.k===k);return 'https://fip.it/ri
 const quoz=s=>s.pss>0?s.ps/s.pss:(s.ps>0?Infinity:0);
 const fq=s=>s.g?(s.pss>0?quoz(s).toFixed(3).replace('.',','):'—'):'—';
 const tag=ch=>`<span class="tag ${ch}">${CHAMPS[ch].label}</span>`;
+// Nome squadra che apre la sua scheda (risultati e partite da giocare)
+const TL=(t,ch)=>`<span class="tl" role="button" tabindex="0" data-tm="${esc(t)}" data-ch="${ch}">${esc(pretty(t))}</span>`;
 
 // Confronto tra squadre di gironi diversi (formula 2026/27): punti, poi quoziente canestri totale
 function cmp(x,y){return y.pt-x.pt||quoz(y)-quoz(x)||y.ps-x.ps||pretty(x.team).localeCompare(pretty(y.team))}
@@ -1023,7 +929,14 @@ function generale(){
 }
 const resultFor=m=>{if(!m.played)return 'S';return (isMe(m.home)?m.pc>m.po:m.po>m.pc)?'V':'P'};
 // Conflitto: un'altra partita Aurora nello stesso giorno
-function closeTo(m,list){return list.find(o=>o!==m&&o.date===m.date)}
+function closeTo(m,list){return list.filter(o=>o!==m&&o.date===m.date).sort((a,b)=>Math.abs(a.dt-m.dt)-Math.abs(b.dt-m.dt))[0]}
+// Avviso quando Aurora gioca due partite lo stesso giorno: in rosso se gli orari distano meno di 2 ore
+function clashHTML(m,o){
+  const min=Math.abs(o.dt-m.dt)/6e4,where=isMe(o.home)?'in casa':'a '+cityName(o);
+  const lab=min===0?'Stessa ora':min<120?'Orari vicini':'Stesso giorno';
+  return `<span class="dbl${min<120?'':' soft'}">${lab}: anche ${CHAMPS[o.ch].label} alle ${esc(o.time)} ${esc(where)}</span>`;
+}
+const cityName=m=>m.citta?m.citta.charAt(0)+m.citta.slice(1).toLowerCase():'';
 
 // Bollino di stato come su fip.it (gare omologate: nessun bollino)
 const STATUS={
@@ -1055,16 +968,19 @@ function infoHTML(m){
 }
 function rowHTML(m,opts={}){
   const hw=m.played&&m.pc>m.po,aw=m.played&&m.po>m.pc,aur=isMe(m.home)||isMe(m.away);
-  const badge=opts.badge?`<span class="badge ${resultFor(m)}">${m.played?resultFor(m):esc(m.time)}</span>`:(m.played?'<span></span>':`<span class="badge S">${esc(m.time)}</span>`);
-  const nm=t=>`<span class="n${isMe(t)?' me':''}">${esc(pretty(t))}</span>`;
-  const near=opts.near?closeTo(m,opts.near):null;
+  // Badge: V/P per la squadra di riferimento (Aurora, o quella della scheda); prima della gara: casa/fuori
+  const ref=opts.forTeam||null,refHome=ref?m.home===ref:isMe(m.home);
+  const vp=m.played?((refHome?m.pc>m.po:m.po>m.pc)?'V':'P'):'S';
+  const badge=(opts.badge||ref)?`<span class="badge ${vp}">${m.played?vp:(refHome?'Casa':'Fuori')}</span>`:'<span></span>';
+  const nm=t=>`<span class="n${isMe(t)?' me':''}${t===ref?' ft':''}">${TL(t,m.ch)}</span>`;
+  const near=opts.near&&!m.played?closeTo(m,opts.near):null;
   return `<div class="row${aur&&!opts.badge?' aur':''}">
     <div class="d">${fmtDay(m.dt)}<small>${m.played?(m.official?(Math.min(m.pc,m.po)===0&&Math.max(m.pc,m.po)===20?'A tavolino':m.field?'Rettificato':'Finale'):'<span class="unoff">ufficioso</span>'):'ore '+esc(m.time)}</small></div>
     <div class="teams">
       <div class="${hw?'w':aw?'l':''}">${nm(m.home)}<span class="p">${m.played?m.pc:''}</span></div>
       <div class="${aw?'w':hw?'l':''}">${nm(m.away)}<span class="p">${m.played?m.po:''}</span></div>
     </div>${badge}
-    <div class="meta">${opts.tag?tag(m.ch)+' ':''}${m.g}ª ${m.ar==='A'?'andata':'ritorno'} · gara ${esc(m.n)} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">${esc(m.campo)}, ${esc(m.citta)}</a>${near&&!m.played?` <span class="dbl">2 partite nello stesso giorno</span>`:''}</div>
+    <div class="meta">${opts.tag?tag(m.ch)+' ':''}${m.g}ª ${m.ar==='A'?'andata':'ritorno'} · gara ${esc(m.n)} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">${esc(m.campo)}, ${esc(m.citta)}</a>${near?' '+clashHTML(m,near):''}</div>
     ${infoHTML(m)}
   </div>`;
 }
@@ -1098,9 +1014,10 @@ function renderAurora(gen){
   const nextBox=m=>{if(!m)return '';const now0=new Date(new Date().toDateString());const d=Math.round((new Date(m.date+'T00:00:00')-now0)/864e5);
     const when=d===0?'Oggi':d===1?'Domani':fmtDay(m.dt);
     const opp=isMe(m.home)?m.away:m.home;
-    const city=m.citta?m.citta.charAt(0)+m.citta.slice(1).toLowerCase():'';
-    return `<div class="nextm"><span class="nk">Prossima</span> <b>${when}, ${esc(m.time)}</b> · ${isMe(m.home)?'in casa':`a ${esc(city)}`} contro ${esc(pretty(opp))} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">Maps</a></div>`};
-  html+=`<h2>I tre campionati</h2><div class="nextgrid g3">${CH_LIST.map(C=>situCard(C,gen).replace(/<\/div>$/,nextBox(NEXT[C.id])+'</div>')).join('')}</div>`;
+    const near=closeTo(m,upcoming);
+    return `<div class="nextm"><span class="nk">Prossima</span> <b>${when}, ${esc(m.time)}</b> · ${isMe(m.home)?'in casa':`a ${esc(cityName(m))}`} contro ${TL(opp,m.ch)} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">Maps</a>${near&&Math.abs(near.dt-m.dt)<72e5?'<br>'+clashHTML(m,near):''}</div>`};
+  const noNext=C=>C.id==='U14R'&&phaseDone('U14R',C.my)?`<div class="nextm"><span class="nk">Prossima</span> seconda fase ${U14_PHASE2}</div>`:'';
+  html+=`<h2>I tre campionati</h2><div class="nextgrid g3">${CH_LIST.map(C=>situCard(C,gen).replace(/<\/div>$/,(NEXT[C.id]?nextBox(NEXT[C.id]):noNext(C))+'</div>')).join('')}</div>`;
   const N=5,cut=(arr,k,lab)=>arr.length>N?`<details class="more"><summary class="btn ghost">${lab} (${arr.length})</summary><div class="list" style="margin-top:8px">${arr.slice(N).map(k).join('')}</div></details>`:'';
   const rr=m=>rowHTML(m,{badge:true,tag:true}),rc=m=>rowHTML(m,{badge:true,tag:true,near:upcoming});
   html+=`<h2>Ultimi risultati</h2><div class="list">${past.length?past.slice(0,N).map(rr).join(''):'<div class="empty">Nessuna partita giocata.</div>'}</div>${cut(past,rr,'Tutti i risultati')}`;
@@ -1118,7 +1035,7 @@ function standingsTable(list,opts={}){
     <thead><tr><th>#</th><th class="tm">Squadra</th>${opts.gir?'<th style="text-align:center">Gir.</th>':''}<th>Pt</th><th>G</th><th>V</th><th>P</th><th class="xs">PF</th><th class="xs">PS</th><th title="Quoziente canestri: punti fatti diviso punti subiti">Quoz.</th><th class="xs" title="Vinte-perse nelle ultime 5 partite">L5</th><th${opts.gir?' class="xs"':''} title="Serie in corso: V = vittorie di fila, P = sconfitte di fila">STRK</th></tr></thead>
     <tbody>${list.map((s,i)=>{
       const cls=[isMe(s.team)?'aur':'',(opts.cut&&i===opts.cut-1)||(opts.cuts&&opts.cuts.includes(i+1))?'cut':'',opts.groups&&i>0&&i%(opts.groups===true?3:opts.groups)===0&&i!==opts.cut?'sep':''].join(' ');
-      return `<tr class="${cls}"><td class="pos">${opts.gir?s.ov:s.rk}</td><td class="tm">${esc(pretty(s.team))}</td>${opts.gir?`<td class="gr"><span class="gpill">${s.rk}° ${s.gir}</span></td>`:''}${s.ug?`<td class="pt uf">${s.pt}<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">${s.g}</td>`:`<td class="pt">${s.pt}</td><td>${s.g}</td>`}<td>${s.v}</td><td>${s.p}</td><td class="xs">${s.ps}</td><td class="xs">${s.pss}</td><td>${fq(s)}</td><td class="xs">${l5(s)}</td><td${opts.gir?' class="xs"':''}>${strk(s)}</td></tr>`}).join('')}</tbody>
+      return `<tr class="${cls}"><td class="pos">${opts.gir?s.ov:s.rk}</td><td class="tm">${TL(s.team,s.ch)}</td>${opts.gir?`<td class="gr"><span class="gpill">${s.rk}° ${s.gir}</span></td>`:''}${s.ug?`<td class="pt uf">${s.pt}<span class="ufd" title="Comprende risultati ufficiosi">●</span></td><td class="uf">${s.g}</td>`:`<td class="pt">${s.pt}</td><td>${s.g}</td>`}<td>${s.v}</td><td>${s.p}</td><td class="xs">${s.ps}</td><td class="xs">${s.pss}</td><td>${fq(s)}</td><td class="xs">${l5(s)}</td><td${opts.gir?' class="xs"':''}>${strk(s)}</td></tr>`}).join('')}</tbody>
   </table></div>${(n=>n?`<p class="uflegend"><span class="ufd">●</span> Punti e partite comprendono risultati ufficiosi, non ancora omologati: finché FIP non li omologa, l'ordine può essere diverso da quello di fip.it.</p>`:'')(list.filter(s=>s.ug).length)}`;
 }
 
@@ -1132,7 +1049,7 @@ function renderGironi(){
   </div>`;
   if(UI.view==='cls'){
     html+=standingsTable(standings(C.id,k),C.id==='U14R'?{cut:U14_CUT}:C.id==='U14G'?{cuts:[U14G_DIRECT,U14G_PLAYIN_TO]}:{});
-    html+=`<p class="note">2 punti a vittoria. A pari punti (art. 62 regolamento gare FIP): tra due squadre contano gli scontri diretti (vittorie, poi quoziente canestri), poi il quoziente su tutto il girone; tra tre o più si fa la classifica dei soli scontri diretti tra loro.${C.id==='U14R'?' La linea tratteggiata separa le prime 3, che vanno nella seconda fase Silver.':''} <a href="${fipUrl(C,k)}" target="_blank" rel="noopener">Girone ${k} su fip.it</a></p>`;
+    html+=`<p class="note">2 punti a vittoria. A pari punti (art. 62 regolamento gare FIP): tra due squadre contano gli scontri diretti (vittorie, poi quoziente canestri), poi il quoziente su tutto il girone; tra tre o più si fa la classifica dei soli scontri diretti tra loro.${C.id==='U14R'?' La linea tratteggiata separa le prime 3, che vanno nella seconda fase Silver.':''} Tocca il nome di una squadra per vedere tutte le sue partite. <a href="${fipUrl(C,k)}" target="_blank" rel="noopener">Girone ${k} su fip.it</a></p>`;
   }else{
     const teams=[...new Set(ms.flatMap(m=>[m.home,m.away]))].sort((a,b)=>pretty(a).localeCompare(pretty(b)));
     if(UI.team&&!teams.includes(UI.team))UI.team='';
@@ -1227,7 +1144,7 @@ function renderFinU14(el){
   el.innerHTML=`<h2>Playoff Silver U14 · formula 2026/27</h2>
     <div class="card" style="margin-bottom:14px"><div class="kicker">${tag('U14R')} Come si arriva al playoff</div>
       <div class="venue">Le prime 3 di ogni girone della prima fase (66 squadre) giocano la seconda fase <b>Silver</b>: 9 gironi (3 da 8 e 6 da 7), andata e ritorno dal 10 gennaio al 18 aprile. Le 4ª–6ª (62 squadre) giocano la <b>Bronze</b>: 8 gironi. Al playoff Silver vanno le prime 5 di ogni girone Silver, le 5 migliori seste, le 8 prime Bronze e le 6 migliori seconde Bronze, per 64 squadre (tra gironi diversi contano meno sconfitte, poi quoziente canestri). Gare secche in casa della meglio classificata, dal 25 aprile al 30 maggio; si giocano anche le partite per i posti dal 3° all'8°.<br><br>
-      Aurora oggi è <b>${me?me.rk+'ª nel girone '+CHAMPS.U14R.my:'—'}</b>${me&&me.rk<=U14_CUT?', quindi in corsa per il Silver':''}. La posizione nel tabellone dipenderà dal piazzamento nel girone Silver:</div>
+      ${me&&phaseDone('U14R',CHAMPS.U14R.my)?`Aurora ha chiuso la prima fase <b>${me.rk}ª nel girone ${CHAMPS.U14R.my}</b>${me.rk<=U14_CUT?' ed è qualificata alla seconda fase Silver':''}.`:`Aurora oggi è <b>${me?me.rk+'ª nel girone '+CHAMPS.U14R.my:'—'}</b>${me&&me.rk<=U14_CUT?', quindi in corsa per il Silver':''}.`} La posizione nel tabellone dipenderà dal piazzamento nel girone Silver:</div>
       <div class="tablebox"><table style="min-width:520px"><thead><tr><th class="tm">Se Aurora arriva</th><th>Testa di serie</th><th class="tm">Primo turno contro</th><th>Campo</th></tr></thead><tbody>${path}<tr><td class="tm">6ª non tra le migliori, 7ª o 8ª</td><td>—</td><td class="tm">stagione finita: non c'è playoff Bronze</td><td></td></tr></tbody></table></div>
     </div>
     <div class="bracket2 big">
@@ -1266,7 +1183,7 @@ function u14gSlot(g,ref){
   return {lab:`${lose?'Perd.':'Vinc.'} play-in ${lh}–${la}`,team:null,pi:[h&&h.team,a&&a.team]};
 }
 function u14gTeamRow(seed,slot){
-  if(slot.team)return `<div class="${isMe(slot.team)?'mine':''}"><span class="s">${seed}</span><span class="nm">${esc(pretty(slot.team))}</span><span class="gpill g">${slot.lab}</span></div>`;
+  if(slot.team)return `<div class="${isMe(slot.team)?'mine':''}"><span class="s">${seed}</span><span class="nm">${TL(slot.team,'U14G')}</span><span class="gpill g">${slot.lab}</span></div>`;
   const me=slot.pi&&slot.pi.some(t=>t&&isMe(t));
   return `<div class="${me?'mine':''}"><span class="s">${seed}</span><span class="nm"><i>${slot.lab}</i></span><span></span></div>`;
 }
@@ -1320,8 +1237,13 @@ function situCard(C,gen){
     const r=u14gProjection();zone=r.zone;line=r.txt;
   }else{
     const inTop=me.rk<=U14_CUT,cut=list[U14_CUT-1],out=list[U14_CUT];
+    if(phaseDone(C.id,C.my)){
+      zone=inTop?['gold','Qualificata al Silver']:['silver','Seconda fase Bronze'];
+      line=`Prima fase chiusa: ${me.rk}ª nel girone ${C.my}. Gioca la seconda fase ${inTop?'Silver':'Bronze'} ${U14_PHASE2}; i gironi non sono ancora pubblicati.`;
+    }else{
     zone=inTop?['gold','Verso il Silver']:['silver','Verso il Bronze'];
     line=`Le prime ${U14_CUT} vanno nella seconda fase Silver. `+(inTop?`Margine sulla ${U14_CUT+1}ª (${esc(pretty(out.team))}): ${me.pt-out.pt} punti.`:`La ${U14_CUT}ª è ${esc(pretty(cut.team))} con ${cut.pt} punti.`);
+    }
   }
   return `<div class="card sc"><div class="sch"><span class="kicker">${tag(C.id)} Girone ${C.my}</span><span class="zone ${zone[0]}">${zone[1]}</span></div>
     <div class="scs"><b>${me.rk}°</b> su ${list.length} · ${me.v} ${me.v===1?'vinta':'vinte'}, ${me.p} ${me.p===1?'persa':'perse'} · ${me.pt} punti</div>
@@ -1360,7 +1282,7 @@ function renderGen(gen){
 function bracketHTML(gen,first,count,title){
   const seed=n=>n<=count?gen[first+n-2]:null;
   const team=n=>{const s=seed(n);if(!s)return `<div class="bye"><span class="s">${n}</span><span class="nm">riposo</span><span></span></div>`;
-    return `<div class="${isMe(s.team)?'mine':''}"><span class="s">${n}</span><span class="nm">${esc(pretty(s.team))}</span><span class="gpill g" title="Posizione generale ${s.ov}">${s.rk}° ${s.gir}</span></div>`};
+    return `<div class="${isMe(s.team)?'mine':''}"><span class="s">${n}</span><span class="nm">${TL(s.team,'U13G')}</span><span class="gpill g" title="Posizione generale ${s.ov}">${s.rk}° ${s.gir}</span></div>`};
   const lbl=p=>`${p[0]}/${p[1]}`;
   const side=(n,pairs,cls)=>{
     const r1=pairs.map(([a,b])=>`<div class="bm">${team(a)}${team(b)}</div>`).join('');
@@ -1456,10 +1378,70 @@ async function saveCsv(){
   expMsg('File scaricato.');
 }
 
+// ---- Scheda squadra: posizione, risultati, partite da giocare, confronti con Aurora ----
+let SHEET=null; // {ch,team,pushed,opener}
+const girOf=(ch,t)=>(CHAMPS[ch].gironi.find(G=>(DATA[ch][G.k]||[]).some(m=>m.home===t||m.away===t))||CHAMPS[ch].gironi.find(G=>standings(ch,G.k).some(s=>s.team===t))||{}).k;
+function sheetHTML(ch,t){
+  const C=CHAMPS[ch],k=girOf(ch,t);if(!k)return null;
+  const list=standings(ch,k),s=list.find(x=>x.team===t);
+  const ms=(DATA[ch][k]||[]).filter(m=>m.home===t||m.away===t).sort((a,b)=>a.dt-b.dt);
+  const past=ms.filter(m=>m.played).reverse(),next=ms.filter(m=>!m.played);
+  const rec=home=>{const g=past.filter(m=>(m.home===t)===home);const v=g.filter(m=>home?m.pc>m.po:m.po>m.pc).length;return `${v}–${g.length-v}`};
+  let b='';
+  if(s){
+    const gen=ch==='U13G'?generale().find(x=>x.team===t):null;
+    b+=`<div class="scs"><b>${s.rk}°</b> su ${list.length} · ${s.v} ${s.v===1?'vinta':'vinte'}, ${s.p} ${s.p===1?'persa':'perse'} · ${s.pt} punti${s.ug?'<span class="ufd" title="Comprende risultati ufficiosi">●</span>':''}</div>
+      <div class="sheet-sub">${gen?`${gen.ov}ª nella classifica generale · `:''}Punti ${s.ps}–${s.pss} · quoziente ${fq(s)} · serie ${strk(s)}${past.length?` · in casa ${rec(true)}, fuori ${rec(false)}`:''}</div>`;
+  }
+  const row=m=>rowHTML(m,{forTeam:t});
+  if(k===C.my&&!isMe(t)){
+    const vs=ms.filter(m=>isMe(m.home)||isMe(m.away));
+    if(vs.length)b+=`<h2>Contro Aurora</h2><div class="list">${vs.map(row).join('')}</div>`;
+  }
+  b+=`<h2>Risultati${past.length?` (${past.length})`:''}</h2><div class="list">${past.map(row).join('')||'<div class="empty">Nessuna partita giocata.</div>'}</div>`;
+  b+=`<h2>Da giocare${next.length?` (${next.length})`:''}</h2><div class="list">${next.map(row).join('')||`<div class="empty">${ms.length?'Nessuna partita da giocare in questa fase.':'Il calendario di questo girone non è tra i dati salvati: serve la connessione a FIP.'}</div>`}</div>`;
+  return {head:`<div><div class="kicker">${tag(ch)} Girone ${k}</div><h3 id="sheet-t">${esc(pretty(t))}</h3></div>`,body:b};
+}
+function sheetEl(){
+  let el=document.getElementById('sheet');if(el)return el;
+  el=document.createElement('div');el.id='sheet';el.className='sheet';el.hidden=true;
+  el.innerHTML='<div class="sheet-bg" data-close></div><div class="sheet-p" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><div class="sheet-h"></div><div class="sheet-b"></div></div>';
+  document.body.appendChild(el);
+  el.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeTeam()});
+  return el;
+}
+function renderSheet(){
+  if(!SHEET)return;const x=sheetHTML(SHEET.ch,SHEET.team);if(!x){closeTeam();return}
+  const el=sheetEl();
+  el.querySelector('.sheet-h').innerHTML=x.head+'<button type="button" class="sheet-x" data-close aria-label="Chiudi">×</button>';
+  el.querySelector('.sheet-b').innerHTML=x.body;
+}
+const teamHash=(ch,t)=>'#squadra/'+ch+'/'+encodeURIComponent(t);
+function openTeam(ch,t,opts={}){
+  if(!CHAMPS[ch])return;
+  const opener=SHEET?SHEET.opener:document.activeElement;
+  const pushed=opts.fromHash?false:(SHEET?SHEET.pushed:true);
+  if(!opts.fromHash){const hsh=teamHash(ch,t);if(SHEET)history.replaceState(null,'',hsh);else history.pushState(null,'',hsh)}
+  SHEET={ch,team:t,pushed,opener};
+  renderSheet();if(!SHEET)return;
+  const el=sheetEl();el.hidden=false;document.documentElement.classList.add('noscroll');
+  el.querySelector('.sheet-b').scrollTop=0;el.querySelector('.sheet-x').focus();
+}
+function closeTeam(fromHash){
+  if(!SHEET)return;const {pushed,opener}=SHEET;SHEET=null;
+  const el=document.getElementById('sheet');if(el)el.hidden=true;
+  document.documentElement.classList.remove('noscroll');
+  if(!fromHash){if(pushed)history.back();else history.replaceState(null,'',location.pathname+location.search)}
+  if(opener&&opener.focus&&document.contains(opener))opener.focus();
+}
+function routeHash(){
+  const m=location.hash.match(/^#squadra\/([A-Z0-9]+)\/(.+)$/);
+  if(m)openTeam(m[1],decodeURIComponent(m[2]),{fromHash:true});else closeTeam(true);
+}
 function renderChampBar(){
   document.querySelectorAll('[data-champ]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.champ===UI.champ));
 }
-function renderAll(){const gen=generale();renderHeader(gen);renderAurora(gen);renderChampBar();renderGironi();renderGen(gen);renderFin(gen)}
+function renderAll(){const gen=generale();renderHeader(gen);renderAurora(gen);renderChampBar();renderGironi();renderGen(gen);renderFin(gen);renderSheet()}
 
 const PANELS=['aurora','gironi','gen','fin'];
 function show(p){
@@ -1471,10 +1453,16 @@ function show(p){
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.p)));
 document.querySelectorAll('[data-champ]').forEach(b=>b.addEventListener('click',()=>{UI.champ=b.dataset.champ;UI.gir=CHAMPS[UI.champ].my;UI.team='';renderChampBar();renderGironi();const gen=generale();renderGen(gen);renderFin(gen)}));
 document.getElementById('refresh').addEventListener('click',loadLive);
+document.addEventListener('click',e=>{const a=e.target.closest('.tl');if(a){e.preventDefault();openTeam(a.dataset.ch,a.dataset.tm)}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&SHEET){closeTeam();return}
+  const a=e.target.closest&&e.target.closest('.tl');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTeam(a.dataset.ch,a.dataset.tm)}
+});
+window.addEventListener('popstate',routeHash);
 const hashTab={'#aurora':'aurora','#gironi':'gironi','#generale':'gen','#finali':'fin'}[location.hash];
 let saved=null;try{saved=localStorage.getItem('aur-tab3')}catch(e){}
 // All'apertura non mostro i dati salvati (vecchi): aspetto FIP, e se non risponde renderAll() li usa con l'avviso
 document.getElementById('stats').innerHTML=CH_LIST.map(C=>`<div class="sgroup"><div class="sgl"><span class="xs">${C.long} · girone ${C.my}</span><span class="sm">${C.label} · ${C.my}</span></div><div class="srow"><div class="stat"><b>…</b><small>Girone</small><span class="mini">lettura…</span></div></div></div>`).join('');
 PANELS.forEach(k=>{const el=document.getElementById('p-'+k);el.removeAttribute('data-static');el.innerHTML='<div class="empty">Lettura dei dati da FIP…</div>'});
-show(hashTab||(PANELS.includes(saved)?saved:'aurora'));loadLive();
+show(hashTab||(PANELS.includes(saved)?saved:'aurora'));loadLive().then(routeHash);
 </script>
