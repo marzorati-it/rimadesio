@@ -191,7 +191,7 @@ tr.sep td{border-top:2px solid var(--line)}
 .dbl{font-weight:600;color:var(--loss)}
 /* Tre campionati affiancati con la stessa struttura */
 .nextgrid.g3{grid-template-columns:1fr}
-@media (min-width:760px){.nextgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:760px){
   .g3 .next .when{font-size:17px}
   .g3 .vs{grid-template-columns:1fr;gap:2px}
   .g3 .vs .t{font-size:17px;overflow-wrap:normal;word-break:normal;hyphens:none}
@@ -295,6 +295,24 @@ html.noscroll{overflow:hidden}
 .dbl.soft{color:var(--muted)}
 .meta .dbl{display:block;margin-top:2px}
 .teams .n.ft{font-weight:700}
+/* Riquadro campionato: sinistra posizione e obiettivo, destra proiezione, prossima e dettagli */
+.sc-l,.sc-r{display:grid;gap:6px;align-content:start;min-width:0}
+@media (min-width:760px){.card.sc{grid-template-columns:minmax(240px,1fr) 1.6fr;column-gap:28px}}
+.goal{font-size:14px}
+.goal b{font-weight:700}
+.goal .up{color:var(--win);font-weight:700}.goal .dn{color:var(--loss);font-weight:700}
+.scd{font-size:14px;margin-top:2px}
+.scd>summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:13px;list-style:none;display:inline-flex;gap:4px;align-items:center}
+.scd>summary::-webkit-details-marker{display:none}
+.scd>summary::after{content:"▸";font-size:11px}
+.scd[open]>summary::after{content:"▾"}
+.scd ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.scd .k{color:var(--muted)}
+.slegend-d>summary{cursor:pointer;font-size:12px;color:var(--muted);font-weight:600;list-style:none;margin-top:10px;display:inline-flex;gap:6px;align-items:center}
+.slegend-d>summary::-webkit-details-marker{display:none}
+.slegend-d>summary .sdot{margin-right:0}
+.fmore{margin-top:4px}
+.fmore>summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:13px}
 </style>
 
 <div class="wrap">
@@ -328,13 +346,13 @@ html.noscroll{overflow:hidden}
   </div>
 
   <main>
-    <section class="panel" role="tabpanel" aria-labelledby="t-aurora" id="p-aurora" data-static><h2>I tre campionati</h2><div class="nextgrid g3"><div class="card sc"><div class="sch"><span class="kicker"><span class="tag U13G">U13 Gold</span> Girone B</span><span class="zone gold">Tabellone Gold</span></div>
-    <div class="scs"><b>5°</b> su 10 · 1 vinta, 1 persa · 2 punti</div>
-    <div class="venue">14ª su 30 nella classifica generale. Se finisse oggi: ottavo contro <b>Pallacanestro Cantu&#39;</b> (1° girone B).</div><div class="nextm"><span class="nk">Prossima</span> <b>sab 19 dic, 17:00</b> · a Cantu&#39; contro <span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span> · <a href="https://www.google.com/maps/search/?api=1&query=Centro%20Sport.%20'Toto%20Caimi'%20Via%20Francesco%20Baracca%2056%20CANTU'%20CO" target="_blank" rel="noopener">Maps</a></div></div><div class="card sc"><div class="sch"><span class="kicker"><span class="tag U14G">U14 Gold</span> Girone A</span><span class="zone silver">Play-in</span></div>
-    <div class="scs"><b>9°</b> su 12 · 1 vinta, 3 perse · 2 punti</div>
-    <div class="venue">Se finisse oggi: play-in in trasferta contro <b>Almenno Basket</b>; chi vince entra nel tabellone come testa di serie 16. La 6ª, ultimo posto diretto nel tabellone, è HUB del Sempione con 4 punti.</div><div class="nextm"><span class="nk">Prossima</span> <b>dom 20 dic, 11:30</b> · in casa contro <span class="tl" role="button" tabindex="0" data-tm="ROBUR ET FIDES VARESE" data-ch="U14G">Robur et Fides Varese</span> · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">Maps</a></div></div><div class="card sc"><div class="sch"><span class="kicker"><span class="tag U14R">U14 Reg.</span> Girone K</span><span class="zone gold">Verso il Silver</span></div>
-    <div class="scs"><b>2°</b> su 6 · 1 vinta, 1 persa · 2 punti</div>
-    <div class="venue">Le prime 3 vanno nella seconda fase Silver. Margine sulla 4ª (Lesmo 2004): 0 punti.</div></div></div><h2>Ultimi risultati</h2><div class="list"><div class="row">
+    <section class="panel" role="tabpanel" aria-labelledby="t-aurora" id="p-aurora" data-static><h2>I tre campionati</h2><div class="nextgrid g3"><div class="card sc"><div class="sc-l"><div class="sch"><span class="kicker"><span class="tag U13G">U13 Gold</span> Girone B</span><span class="zone gold">Tabellone Gold</span></div>
+    <div class="scs"><b>5°</b> su 10 · 1 vinta, 1 persa · 2 punti</div><div class="goal"><b>Obiettivo 5° posto</b> (Gold sicuro) · pari punti con la 6ª</div></div>
+    <div class="sc-r"><div class="venue">14ª su 30 nella classifica generale. Se finisse oggi: ottavo contro <b>Pallacanestro Cantu&#39;</b> (1° girone B).</div><div class="nextm"><span class="nk">Prossima</span> <b>sab 19 dic, 17:00</b> · a Cantu&#39; contro <span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span> · <a href="https://www.google.com/maps/search/?api=1&query=Centro%20Sport.%20'Toto%20Caimi'%20Via%20Francesco%20Baracca%2056%20CANTU'%20CO" target="_blank" rel="noopener">Maps</a></div><details class="scd"><summary>Dettagli</summary><ul><li><span class="k">Andamento:</span> in casa 0–1, fuori 1–0 · differenza media +8,5 punti a partita</li><li><span class="k">Da giocare:</span> 16 partite, 7 contro squadre davanti e 9 contro squadre dietro</li><li><span class="k">Rivali vicine (±2 punti):</span><ul><li><span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U13G">Pallacanestro Cantu&#39;</span> 4 pt (1ª): P 77–79; ritorno sab 19 dic</li><li><span class="tl" role="button" tabindex="0" data-tm="PALL. BERNAREGGIO 99" data-ch="U13G">Pall. Bernareggio 99</span> 4 pt (2ª): mai affrontata; sfida gio 29 ott</li><li><span class="tl" role="button" tabindex="0" data-tm="SOCIAL O.S.A. MILANO" data-ch="U13G">Social O.S.A. Milano</span> 4 pt (3ª): mai affrontata; sfida sab 28 nov</li><li><span class="tl" role="button" tabindex="0" data-tm="URANIA MILANO" data-ch="U13G">Urania Milano</span> 2 pt (4ª): mai affrontata; sfida sab 24 ott</li></ul></li></ul></details></div></div><div class="card sc"><div class="sc-l"><div class="sch"><span class="kicker"><span class="tag U14G">U14 Gold</span> Girone A</span><span class="zone silver">Play-in</span></div>
+    <div class="scs"><b>9°</b> su 12 · 1 vinta, 3 perse · 2 punti</div><div class="goal"><b>Obiettivo 6° posto</b> (Gold diretto) · <span class="dn">−2 punti</span> dalla 6ª</div></div>
+    <div class="sc-r"><div class="venue">Se finisse oggi: play-in in trasferta contro <b>Almenno Basket</b>; chi vince entra nel tabellone come testa di serie 16.</div><div class="nextm"><span class="nk">Prossima</span> <b>dom 20 dic, 11:30</b> · in casa contro <span class="tl" role="button" tabindex="0" data-tm="ROBUR ET FIDES VARESE" data-ch="U14G">Robur et Fides Varese</span> · <a href="https://www.google.com/maps/search/?api=1&query=PALAZZETTO%20A.%20MORO%20Via%20San%20Pietro%201%20DESIO%20MB" target="_blank" rel="noopener">Maps</a></div><details class="scd"><summary>Dettagli</summary><ul><li><span class="k">Andamento:</span> in casa 0–2, fuori 1–1 · differenza media −2,3 punti a partita</li><li><span class="k">Da giocare:</span> 18 partite, 12 contro squadre davanti e 6 contro squadre dietro</li><li><span class="k">Rivali vicine (±2 punti):</span><ul><li><span class="tl" role="button" tabindex="0" data-tm="PALLACANESTRO CANTU&#39;" data-ch="U14G">Pallacanestro Cantu&#39;</span> 4 pt (5ª): mai affrontata; sfida dom 15 nov</li><li><span class="tl" role="button" tabindex="0" data-tm="HUB DEL SEMPIONE" data-ch="U14G">HUB del Sempione</span> 4 pt (6ª): P 57–63; ritorno dom 24 gen</li><li><span class="tl" role="button" tabindex="0" data-tm="LEGNANO KNIGHTS" data-ch="U14G">Legnano Knights</span> 4 pt (7ª): mai affrontata; sfida dom 1 nov</li><li><span class="tl" role="button" tabindex="0" data-tm="PALL. BERNAREGGIO 99" data-ch="U14G">Pall. Bernareggio 99</span> 2 pt (8ª): mai affrontata; sfida dom 8 nov</li></ul></li></ul></details></div></div><div class="card sc"><div class="sc-l"><div class="sch"><span class="kicker"><span class="tag U14R">U14 Reg.</span> Girone K</span><span class="zone gold">Verso il Silver</span></div>
+    <div class="scs"><b>2°</b> su 6 · 1 vinta, 1 persa · 2 punti</div></div>
+    <div class="sc-r"><div class="venue">Le prime 3 vanno nella seconda fase Silver. Margine sulla 4ª (Lesmo 2004): 0 punti.</div><details class="scd"><summary>Dettagli</summary><ul><li><span class="k">Andamento:</span> in casa 0–1, fuori 1–0 · differenza media +3,0 punti a partita</li><li><span class="k">Da giocare:</span> 8 partite, 1 contro squadre davanti e 7 contro squadre dietro</li><li><span class="k">Rivali vicine (±2 punti):</span><ul><li><span class="tl" role="button" tabindex="0" data-tm="PALL. LISSONE" data-ch="U14R">Pall. Lissone</span> 4 pt (1ª): P 70–72; ritorno dom 22 nov</li><li><span class="tl" role="button" tabindex="0" data-tm="Basket Seregno" data-ch="U14R">Basket Seregno</span> 2 pt (3ª): mai affrontata; sfida dom 8 nov</li><li><span class="tl" role="button" tabindex="0" data-tm="LESMO 2004" data-ch="U14R">Lesmo 2004</span> 2 pt (4ª): mai affrontata; sfida mar 27 ott</li><li><span class="tl" role="button" tabindex="0" data-tm="INCANET BK CESANO SEVESO" data-ch="U14R">Incanet BK Cesano Seveso</span> 2 pt (5ª): V 65–57; ritorno dom 15 nov</li></ul></li></ul></details></div></div></div><h2>Ultimi risultati</h2><div class="list"><div class="row">
     <div class="d">dom 25 ott<small>Finale</small></div>
     <div class="teams">
       <div class="l"><span class="n me"><span class="tl" role="button" tabindex="0" data-tm="Rimadesio AURORA" data-ch="U14G">Rimadesio Aurora</span></span><span class="p">57</span></div>
@@ -604,7 +622,7 @@ html.noscroll{overflow:hidden}
     <details class="minfo"><summary><span class="sdot" style="background:#525252" title="Gara non ancora designata" role="img" aria-label="Gara non ancora designata"></span>Info gara</summary>
     <div class="minfo-b"><p class="minfo-st">Gara non ancora designata</p>
     <p class="minfo-st">Centro Sportivo Comunale · Via Verdi 11, SAN MARTINO SICCOMARIO (PV)</p><p class="info-empty">Ufficiali di gara disponibili quando la pagina legge i dati live da FIP.</p></div></details>
-  </div></div></details><div class="slegend"><span><span class="sdot" style="background:#525252"></span>Gara non ancora designata</span><span><span class="sdot" style="background:#ff7f00"></span>Designata, non ancora visibile su FIP</span><span><span class="sdot" style="background:#37ed00"></span>Designazione visibile</span><span><span class="sdot" style="background:#fff500"></span>Risultato ufficioso</span><span><span class="sdot" style="background:#00ffff"></span>Omologazione sospesa</span><span>Nessun bollino: omologata</span></div><details class="expbox"><summary>Esporta per Excel</summary><div class="card">
+  </div></div></details><details class="slegend-d"><summary><span class="sdot" style="background:#525252"></span><span class="sdot" style="background:#ff7f00"></span><span class="sdot" style="background:#37ed00"></span><span class="sdot" style="background:#fff500"></span><span class="sdot" style="background:#00ffff"></span> Cosa indicano i bollini</summary><div class="slegend"><span><span class="sdot" style="background:#525252"></span>Gara non ancora designata</span><span><span class="sdot" style="background:#ff7f00"></span>Designata, non ancora visibile su FIP</span><span><span class="sdot" style="background:#37ed00"></span>Designazione visibile</span><span><span class="sdot" style="background:#fff500"></span>Risultato ufficioso</span><span><span class="sdot" style="background:#00ffff"></span>Omologazione sospesa</span><span>Nessun bollino: omologata</span></div></details><details class="expbox"><summary>Esporta per Excel</summary><div class="card">
     <div class="controls" style="margin:0">
       <div class="seg" role="group" aria-label="Partite da esportare">
         <button type="button" data-exp="next" aria-pressed="true">Da oggi</button>
@@ -956,7 +974,7 @@ function statusOf(m){
 function visibleFrom(m){const d=new Date(m.date+'T12:00:00');d.setDate(d.getDate()-5);return d}
 const dotHTML=m=>{const k=statusOf(m);return k?`<span class="sdot" style="background:${STATUS[k][0]}" title="${STATUS[k][1]}" role="img" aria-label="${STATUS[k][1]}"></span>`:''};
 const LEGEND_KEYS=['non-designata','designata-nonvisibile','designata','ufficioso','sospesa'];
-const legendHTML=()=>`<div class="slegend">${LEGEND_KEYS.map(k=>`<span><span class="sdot" style="background:${STATUS[k][0]}"></span>${STATUS[k][1].replace('Gara designata: la designazione è visibile','Designazione visibile').replace('Gara designata: la designazione non è ancora visibile','Designata, non ancora visibile su FIP')}</span>`).join('')}<span>Nessun bollino: omologata</span></div>`;
+const legendHTML=()=>`<details class="slegend-d"><summary>${LEGEND_KEYS.map(k=>`<span class="sdot" style="background:${STATUS[k][0]}"></span>`).join('')} Cosa indicano i bollini</summary><div class="slegend">${LEGEND_KEYS.map(k=>`<span><span class="sdot" style="background:${STATUS[k][0]}"></span>${STATUS[k][1].replace('Gara designata: la designazione è visibile','Designazione visibile').replace('Gara designata: la designazione non è ancora visibile','Designata, non ancora visibile su FIP')}</span>`).join('')}<span>Nessun bollino: omologata</span></div></details>`;
 function infoHTML(m){
   const st=statusOf(m);
   let body;
@@ -1017,7 +1035,7 @@ function renderAurora(gen){
     const near=closeTo(m,upcoming);
     return `<div class="nextm"><span class="nk">Prossima</span> <b>${when}, ${esc(m.time)}</b> · ${isMe(m.home)?'in casa':`a ${esc(cityName(m))}`} contro ${TL(opp,m.ch)} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">Maps</a>${near&&Math.abs(near.dt-m.dt)<72e5?'<br>'+clashHTML(m,near):''}</div>`};
   const noNext=C=>C.id==='U14R'&&phaseDone('U14R',C.my)?`<div class="nextm"><span class="nk">Prossima</span> seconda fase ${U14_PHASE2}</div>`:'';
-  html+=`<h2>I tre campionati</h2><div class="nextgrid g3">${CH_LIST.map(C=>situCard(C,gen).replace(/<\/div>$/,(NEXT[C.id]?nextBox(NEXT[C.id]):noNext(C))+'</div>')).join('')}</div>`;
+  html+=`<h2>I tre campionati</h2><div class="nextgrid g3">${CH_LIST.map(C=>situCard(C,gen,NEXT[C.id]?nextBox(NEXT[C.id]):noNext(C))).join('')}</div>`;
   const N=5,cut=(arr,k,lab)=>arr.length>N?`<details class="more"><summary class="btn ghost">${lab} (${arr.length})</summary><div class="list" style="margin-top:8px">${arr.slice(N).map(k).join('')}</div></details>`:'';
   const rr=m=>rowHTML(m,{badge:true,tag:true}),rc=m=>rowHTML(m,{badge:true,tag:true,near:upcoming});
   html+=`<h2>Ultimi risultati</h2><div class="list">${past.length?past.slice(0,N).map(rr).join(''):'<div class="empty">Nessuna partita giocata.</div>'}</div>${cut(past,rr,'Tutti i risultati')}`;
@@ -1142,10 +1160,11 @@ function renderFinU14(el){
     return `<tr><td class="tm">${r.pos}</td><td>${r.from}–${r.to}</td><td class="tm">${opp} (${oppFrom}–${oppTo})</td><td>${r.to<=32?'in casa':r.from>32?'in trasferta':`casa (${r.from}–32), trasferta (33–${r.to})`}</td></tr>`}).join('');
   const all=u14Phase1(),me=all.find(s=>isMe(s.team));
   el.innerHTML=`<h2>Playoff Silver U14 · formula 2026/27</h2>
-    <div class="card" style="margin-bottom:14px"><div class="kicker">${tag('U14R')} Come si arriva al playoff</div>
-      <div class="venue">Le prime 3 di ogni girone della prima fase (66 squadre) giocano la seconda fase <b>Silver</b>: 9 gironi (3 da 8 e 6 da 7), andata e ritorno dal 10 gennaio al 18 aprile. Le 4ª–6ª (62 squadre) giocano la <b>Bronze</b>: 8 gironi. Al playoff Silver vanno le prime 5 di ogni girone Silver, le 5 migliori seste, le 8 prime Bronze e le 6 migliori seconde Bronze, per 64 squadre (tra gironi diversi contano meno sconfitte, poi quoziente canestri). Gare secche in casa della meglio classificata, dal 25 aprile al 30 maggio; si giocano anche le partite per i posti dal 3° all'8°.<br><br>
-      ${me&&phaseDone('U14R',CHAMPS.U14R.my)?`Aurora ha chiuso la prima fase <b>${me.rk}ª nel girone ${CHAMPS.U14R.my}</b>${me.rk<=U14_CUT?' ed è qualificata alla seconda fase Silver':''}.`:`Aurora oggi è <b>${me?me.rk+'ª nel girone '+CHAMPS.U14R.my:'—'}</b>${me&&me.rk<=U14_CUT?', quindi in corsa per il Silver':''}.`} La posizione nel tabellone dipenderà dal piazzamento nel girone Silver:</div>
+    <div class="card" style="margin-bottom:14px"><div class="kicker">${tag('U14R')} Il percorso di Aurora</div>
+      <div class="venue">${me&&phaseDone('U14R',CHAMPS.U14R.my)?`Aurora ha chiuso la prima fase <b>${me.rk}ª nel girone ${CHAMPS.U14R.my}</b>${me.rk<=U14_CUT?' ed è qualificata alla seconda fase Silver':''}.`:`Aurora oggi è <b>${me?me.rk+'ª nel girone '+CHAMPS.U14R.my:'—'}</b>${me&&me.rk<=U14_CUT?', quindi in corsa per il Silver':''}.`} La posizione nel tabellone dipenderà dal piazzamento nel girone Silver:</div>
       <div class="tablebox"><table style="min-width:520px"><thead><tr><th class="tm">Se Aurora arriva</th><th>Testa di serie</th><th class="tm">Primo turno contro</th><th>Campo</th></tr></thead><tbody>${path}<tr><td class="tm">6ª non tra le migliori, 7ª o 8ª</td><td>—</td><td class="tm">stagione finita: non c'è playoff Bronze</td><td></td></tr></tbody></table></div>
+      <details class="fmore"><summary>Come funziona la formula</summary><div class="venue" style="margin-top:6px">Le prime 3 di ogni girone della prima fase (66 squadre) giocano la seconda fase <b>Silver</b>: 9 gironi (3 da 8 e 6 da 7), andata e ritorno dal 10 gennaio al 18 aprile. Le 4ª–6ª (62 squadre) giocano la <b>Bronze</b>: 8 gironi. Al playoff Silver vanno le prime 5 di ogni girone Silver, le 5 migliori seste, le 8 prime Bronze e le 6 migliori seconde Bronze, per 64 squadre (tra gironi diversi contano meno sconfitte, poi quoziente canestri). Gare secche in casa della meglio classificata, dal 25 aprile al 30 maggio; si giocano anche le partite per i posti dal 3° all'8°.</div></details>
+
     </div>
     <div class="bracket2 big">
       ${side(1,pairs.slice(0,16))}
@@ -1226,7 +1245,40 @@ function u13GoldHint(m){
   if(m.rk===per+1&&extra)return `Da ${per+1}ª entra nel Gold solo ${extra===1?'la migliore':`una delle ${extra} migliori`} tra le ${per+1}ª dei ${n} gironi (punti, poi quoziente canestri): oggi non è tra queste. Il ${per}° posto, sicuro, è di ${esc(pretty(safe.team))} con ${safe.pt} punti.`;
   return `Il Gold è sicuro dal ${per}° posto in su (oggi ${esc(pretty(safe.team))}, ${safe.pt} punti)${extra?`; da ${per+1}ª serve essere ${extra===1?'la migliore':`tra le ${extra} migliori`} tra le ${per+1}ª dei ${n} gironi`:''}.`;
 }
-function situCard(C,gen){
+// Obiettivo concreto del campionato: posto da tenere o da raggiungere e distanza in punti
+function goalHTML(C,list,me){
+  const gap=(a,b)=>{const d=a.pt-b.pt;return `<span class="${d>=0?'up':'dn'}">${d>0?'+':'−'}${Math.abs(d)} ${Math.abs(d)===1?'punto':'punti'}</span>`};
+  let pos,lab;
+  if(C.id==='U13G'){pos=Math.floor(GOLD_SPOTS/CHAMPS.U13G.gironi.length);lab='Gold sicuro'}
+  else if(C.id==='U14G'){if(me.rk>U14G_PLAYIN_TO){pos=U14G_PLAYIN_TO;lab='play-in'}else{pos=U14G_DIRECT;lab='Gold diretto'}}
+  else return '';
+  if(phaseDone(C.id,C.my)||!list[pos])return '';
+  const o=me.rk<=pos?list[pos]:list[pos-1];
+  return `<div class="goal"><b>Obiettivo ${pos}° posto</b> (${lab}) · ${me.pt===o.pt?`pari punti con la ${o.rk}ª`:me.rk<=pos?`${gap(me,o)} sulla ${pos+1}ª`:`${gap(me,o)} dalla ${pos}ª`}</div>`;
+}
+// Dettagli: andamento casa/fuori, rivali vicine con gli scontri diretti, partite rimaste
+function detailsHTML(C,list,me){
+  const ms=(DATA[C.id][C.my]||[]).filter(m=>isMe(m.home)||isMe(m.away));
+  const played=ms.filter(m=>m.played),left=ms.filter(m=>!m.played);
+  const won=m=>isMe(m.home)?m.pc>m.po:m.po>m.pc,diff=m=>isMe(m.home)?m.pc-m.po:m.po-m.pc;
+  const rec=home=>{const g=played.filter(m=>isMe(m.home)===home);return `${g.filter(won).length}–${g.length-g.filter(won).length}`};
+  const items=[];
+  if(played.length){const avg=played.reduce((a,m)=>a+diff(m),0)/played.length;
+    items.push(`<span class="k">Andamento:</span> in casa ${rec(true)}, fuori ${rec(false)} · differenza media ${avg>0?'+':avg<0?'−':''}${Math.abs(avg).toFixed(1).replace('.',',')} punti a partita`)}
+  if(left.length){
+    const pos=t=>(list.find(s=>s.team===t)||{}).rk||99,opp=m=>isMe(m.home)?m.away:m.home;
+    const up=left.filter(m=>pos(opp(m))<me.rk).length;
+    items.push(`<span class="k">Da giocare:</span> ${left.length} ${left.length===1?'partita':'partite'}, ${up} contro squadre davanti e ${left.length-up} contro squadre dietro`);
+    const riv=list.filter(s=>s!==me&&Math.abs(s.pt-me.pt)<=2).slice(0,4).map(s=>{
+      const vs=ms.filter(m=>m.home===s.team||m.away===s.team);
+      const res=vs.filter(m=>m.played).map(m=>`${won(m)?'V':'P'} ${isMe(m.home)?m.pc+'–'+m.po:m.po+'–'+m.pc}`);
+      const nx=vs.find(m=>!m.played);
+      return `${TL(s.team,C.id)} ${s.pt} pt (${s.rk}ª): ${res.length?res.join(', '):'mai affrontata'}${nx?`; ${res.length?'ritorno':'sfida'} ${fmtDay(nx.dt)}`:''}`});
+    if(riv.length)items.push(`<span class="k">Rivali vicine (±2 punti):</span><ul>${riv.map(x=>`<li>${x}</li>`).join('')}</ul>`);
+  }
+  return items.length?`<details class="scd"><summary>Dettagli</summary><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'';
+}
+function situCard(C,gen,extra=''){
   const list=standings(C.id,C.my),me=list.find(s=>isMe(s.team));if(!me)return '';
   let zone,line,note='';
   if(C.id==='U13G'){
@@ -1245,9 +1297,9 @@ function situCard(C,gen){
     line=`Le prime ${U14_CUT} vanno nella seconda fase Silver. `+(inTop?`Margine sulla ${U14_CUT+1}ª (${esc(pretty(out.team))}): ${me.pt-out.pt} punti.`:`La ${U14_CUT}ª è ${esc(pretty(cut.team))} con ${cut.pt} punti.`);
     }
   }
-  return `<div class="card sc"><div class="sch"><span class="kicker">${tag(C.id)} Girone ${C.my}</span><span class="zone ${zone[0]}">${zone[1]}</span></div>
-    <div class="scs"><b>${me.rk}°</b> su ${list.length} · ${me.v} ${me.v===1?'vinta':'vinte'}, ${me.p} ${me.p===1?'persa':'perse'} · ${me.pt} punti</div>
-    <div class="venue">${line}</div></div>`;
+  return `<div class="card sc"><div class="sc-l"><div class="sch"><span class="kicker">${tag(C.id)} Girone ${C.my}</span><span class="zone ${zone[0]}">${zone[1]}</span></div>
+    <div class="scs"><b>${me.rk}°</b> su ${list.length} · ${me.v} ${me.v===1?'vinta':'vinte'}, ${me.p} ${me.p===1?'persa':'perse'} · ${me.pt} punti</div>${goalHTML(C,list,me)}</div>
+    <div class="sc-r"><div class="venue">${line}</div>${extra}${detailsHTML(C,list,me)}</div></div>`;
 }
 function u14gProjection(){
   const g=u14gGroups(),grp=g.xk===CHAMPS.U14G.my?'X':'Y',list=grp==='X'?g.X:g.Y,me=list.find(s=>isMe(s.team));if(!me)return {zone:['silver','—'],txt:''};
@@ -1264,8 +1316,6 @@ function u14gProjection(){
     const oppRef=p.home[0]===grp&&p.home[1]===me.rk?p.away:p.home;const opp=g[oppRef[0]][oppRef[1]-1];
     txt=`Se finisse oggi: play-in ${p.home[0]===grp&&p.home[1]===me.rk?'in casa':'in trasferta'} contro ${opp?`<b>${esc(pretty(opp.team))}</b>`:'—'}; chi vince entra nel tabellone come testa di serie ${p.seed}.`;
   }else{zone=['silver','Tabellone Silver'];txt='Se finisse oggi: tabellone Silver (posti 17–24).'}
-  const six=list[U14G_DIRECT-1];
-  if(me.rk>U14G_DIRECT&&six)txt+=` La 6ª, ultimo posto diretto nel tabellone, è ${esc(pretty(six.team))} con ${six.pt} punti.`;
   return {zone,txt};
 }
 
