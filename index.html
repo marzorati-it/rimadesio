@@ -891,7 +891,7 @@ async function discover(match=isMe,champs=CH_LIST){
     }
     await Promise.all(found.flatMap(ph=>ph.gironi.map(async g=>{
       g.key=`${ph.fase}·${g.name}`;
-      try{g.ms=fromApi(await fetchJ(API+'calendario.json?'+qs(C,g.code,ph.com,ph.fase)),g.key,C.id);g.ms.forEach(m=>m.ph=ph.playoff?`${ph.desc} · ${g.name}`:g.name)}catch(e){g.ms=null}
+      try{g.ms=fromApi(await fetchJ(API+'calendario.json?'+qs(C,g.code,ph.com,ph.fase)),g.key,C.id);g.ms.forEach(m=>{m.ph=ph.playoff?`${ph.desc} · ${g.name}`:g.name;m.isPO=ph.playoff})}catch(e){g.ms=null}
     })));
     found.forEach(ph=>{ph.gironi=ph.gironi.filter(g=>g.ms&&g.ms.length);ph.my=(ph.gironi.find(g=>g.ms.some(m=>match(m.home)||match(m.away)))||{}).key||null});
     PH[C.id]=found.filter(ph=>ph.gironi.length&&(ph.playoff||ph.my)).sort((a,b)=>(+a.fase||0)-(+b.fase||0));
@@ -1050,7 +1050,7 @@ function rowHTML(m,opts={}){
       <div class="${hw?'w':aw?'l':''}">${nm(m.home)}<span class="p">${m.played?m.pc:''}</span></div>
       <div class="${aw?'w':hw?'l':''}">${nm(m.away)}<span class="p">${m.played?m.po:''}</span></div>
     </div>${badge}
-    <div class="meta">${opts.tag?tag(m.ch)+' ':''}${m.ph?esc(m.ph)+' · ':''}${m.g}ª ${m.ar==='A'?'andata':'ritorno'} · gara ${esc(m.n)} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">${esc(m.campo)}, ${esc(m.citta)}</a>${near?' '+clashHTML(m,near):''}</div>
+    <div class="meta">${opts.tag?tag(m.ch)+' ':''}${m.ph?esc(m.ph)+' · ':''}${m.isPO?'':`${m.g}ª ${m.ar==='A'?'andata':'ritorno'} · `}gara ${esc(m.n)} · <a href="${mapUrl(m)}" target="_blank" rel="noopener">${esc(m.campo)}, ${esc(m.citta)}</a>${near?' '+clashHTML(m,near):''}</div>
     ${infoHTML(m)}
   </div>`;
 }
