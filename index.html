@@ -1050,7 +1050,7 @@ function renderHeader(gen){
     const C=phaseChamp(C0,curPhase(C0.id)),G=C.gironi.find(G=>G.k===C.my),gl=gLabel(G);
     const me=standings(C.id,C.my).find(s=>isMe(s.team));if(!me)return '';
     return `<div class="sgroup"><div class="sgl"><span class="xs">${C.long} · ${esc(gl.charAt(0).toLowerCase()+gl.slice(1))}</span><span class="sm">${C.label} · ${esc(gl.replace(/^Girone /,''))}</span></div><div class="srow">
-      <div class="stat"><b>${me.rk}°</b><small>Girone</small><span class="mini">${me.v}V ${me.p}P · ${me.pt} pt</span></div>
+      <div class="stat"><b>${me.g?me.rk+'°':'—'}</b><small>Girone</small><span class="mini">${me.v}V ${me.p}P · ${me.pt} pt</span></div>
       <div class="stat"><b>${me.v}–${me.p}</b><small>V–P</small></div>
       <div class="stat"><b>${me.pt}</b><small>Punti</small></div></div></div>`}).join('');
   // SRC[girone] = ora dell'ultima lettura riuscita (false = mai letto, si usano i dati salvati)
@@ -1104,7 +1104,7 @@ function renderGironi(){
   const C0=CHAMPS[UI.champ],phs=PH[C0.id].filter(ph=>!ph.playoff);
   UI.ph=UI.ph||{};if(!(UI.champ in UI.ph)||!(UI.ph[UI.champ]==='1'||phs.some(ph=>ph.fase===UI.ph[UI.champ])))UI.ph[UI.champ]=(curPhase(C0.id)||{fase:'1'}).fase;
   const ph=phs.find(ph=>ph.fase===UI.ph[UI.champ])||null,C=phaseChamp(C0,ph);
-  const phSel=phs.length?`<select id="f-ph" aria-label="Fase"><option value="1"${ph?'':' selected'}>Prima fase</option>${phs.map(p=>`<option value="${p.fase}"${p===ph?' selected':''}>${esc(p.desc)}</option>`).join('')}</select>`:'';
+  const phSel=phs.length?`<select id="f-ph" aria-label="Fase"><option value="1"${ph?'':' selected'}>Prima fase</option>${phs.map((p,i)=>`<option value="${p.fase}"${p===ph?' selected':''}>${['Seconda','Terza','Quarta'][i]||''} fase · ${esc(p.desc)}</option>`).join('')}</select>`:'';
   if(!C.gironi.some(G=>G.k===UI.gir))UI.gir=C.my;
   const k=UI.gir,ms=DATA[C.id][k];
   let html=`<div class="controls">${phSel}
@@ -1300,6 +1300,7 @@ function goalHTML(C,list,me){
   else if(C.id==='U14G'){if(me.rk>U14G_PLAYIN_TO){pos=U14G_PLAYIN_TO;lab='play-in'}else{pos=U14G_DIRECT;lab='Gold diretto'}}
   else return '';
   if(phaseDone(C.id,C.my)||!list[pos])return '';
+  if(!me.g)return `<div class="goal"><b>Obiettivo ${pos}° posto</b> (${lab})</div>`;
   const o=me.rk<=pos?list[pos]:list[pos-1];
   return `<div class="goal"><b>Obiettivo ${pos}° posto</b> (${lab}) · ${me.pt===o.pt?`pari punti con la ${o.rk}ª`:me.rk<=pos?`${gap(me,o)} sulla ${pos+1}ª`:`${gap(me,o)} dalla ${pos}ª`}</div>`;
 }
@@ -1332,9 +1333,11 @@ function situCard(C0,gen,extra=''){
   if(ph){
     // Seconda fase a gironi: per la U14 Regionale Silver le prime 5 vanno al playoff, la 6ª solo se tra le 5 migliori seste
     const silver=C.id==='U14R'&&/silver/i.test(ph.desc+' '+G.label);
-    if(silver){zone=me.rk<=5?['gold','Verso il playoff']:me.rk===6?['silver','Migliori seste']:['silver','Fuori dal playoff'];
-      line=`${esc(ph.desc)}, ${esc(G.label)} (${list.length} squadre). Al playoff Silver vanno le prime 5; la 6ª solo se è tra le 5 migliori seste dei gironi Silver.`}
-    else{zone=['gold',esc(ph.desc)];line=`${esc(ph.desc)}, ${esc(G.label)} (${list.length} squadre).`}
+    const first=(DATA[C.id][C.my]||[]).reduce((a,m)=>!a||m.dt<a.dt?m:a,null),started=me.g>0;
+    const start=started?'':`Si comincia ${first?fmtDay(first.dt):''}. `;
+    if(silver){zone=!started?['gold','Seconda fase Silver']:me.rk<=5?['gold','Verso il playoff']:me.rk===6?['silver','Migliori seste']:['silver','Fuori dal playoff'];
+      line=`Seconda fase, ${esc(G.label)} (${list.length} squadre). ${start}Al playoff Silver vanno le prime 5; la 6ª solo se è tra le 5 migliori seste dei gironi Silver.`}
+    else{zone=['gold',esc(ph.desc)];line=`${esc(ph.desc)}, ${esc(G.label)} (${list.length} squadre). ${start}`}
   }else if(C.id==='U13G'){
     const m=gen.find(s=>isMe(s.team)),gold=m.ov<=GOLD_SPOTS,opp=gold?bracketOpp(gen,m.ov):null,cut=gen[GOLD_SPOTS-1];
     zone=gold?['gold','Tabellone Gold']:['silver','Tabellone Silver'];
@@ -1352,7 +1355,7 @@ function situCard(C0,gen,extra=''){
     }
   }
   return `<div class="card sc"><div class="sc-l"><div class="sch"><span class="kicker">${tag(C.id)} ${esc(gLabel(G))}</span><span class="zone ${zone[0]}">${zone[1]}</span></div>
-    <div class="scs"><b>${me.rk}°</b> su ${list.length} · ${me.v} ${me.v===1?'vinta':'vinte'}, ${me.p} ${me.p===1?'persa':'perse'} · ${me.pt} punti</div>${goalHTML(C,list,me)}<a class="sc-go" href="#${SEC_SLUG[C.id]}/classifica">Classifica e partite ›</a></div>
+    <div class="scs"><b>${me.g?me.rk+'°':'—'}</b> su ${list.length} · ${me.v} ${me.v===1?'vinta':'vinte'}, ${me.p} ${me.p===1?'persa':'perse'} · ${me.pt} punti</div>${goalHTML(C,list,me)}<a class="sc-go" href="#${SEC_SLUG[C.id]}/classifica">Classifica e partite ›</a></div>
     <div class="sc-r"><div class="venue">${line}</div>${extra}${detailsHTML(C,list,me)}</div></div>`;
 }
 function u14gProjection(){
